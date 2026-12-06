@@ -1,0 +1,382 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+/* ═══════════════════════════════════════════
+   FACILITY LIST — Museum Showcase
+   Navy dominant · Gold accent · Editorial
+═══════════════════════════════════════════ */
+
+.fac-page { background: var(--cream); min-height: 100vh; }
+
+/* ── PAGE HERO ── */
+.fac-hero {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+    padding: 80px 0 72px;
+}
+
+/* dot-grid texture */
+.fac-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(201,168,76,0.12) 1px, transparent 1px);
+    background-size: 32px 32px;
+    opacity: 0.5;
+}
+
+/* bottom gradient fade */
+.fac-hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--navy));
+}
+
+.fac-hero-inner {
+    max-width: 1300px; margin: 0 auto; padding: 0 28px;
+    position: relative; z-index: 1;
+    display: flex; align-items: flex-end;
+    justify-content: space-between; gap: 32px;
+    flex-wrap: wrap;
+}
+
+.fac-hero-label {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.65rem; text-transform: uppercase;
+    letter-spacing: 4px; color: var(--gold);
+    font-weight: 700; margin-bottom: 16px;
+    font-family: 'DM Sans', sans-serif;
+}
+.fac-hero-label::before {
+    content: ''; display: block;
+    width: 36px; height: 1.5px; background: var(--gold);
+}
+
+.fac-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900; color: var(--white);
+    line-height: 1.0; letter-spacing: -1.5px;
+    margin: 0;
+}
+.fac-hero h1 em { font-style: italic; font-weight: 300; color: var(--gold); }
+
+.fac-hero-right {
+    display: flex; gap: 32px; align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.fac-hero-stat {
+    text-align: center;
+    padding: 16px 24px;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: rgba(201,168,76,0.06);
+}
+.fac-hero-stat .hs-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900;
+    color: var(--gold-lt); line-height: 1; display: block;
+}
+.fac-hero-stat .hs-lbl {
+    font-size: 0.6rem; text-transform: uppercase;
+    letter-spacing: 2px; color: rgba(255,255,255,0.45);
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+}
+
+/* Breadcrumb */
+.fac-bc {
+    max-width: 1300px; margin: 0 auto; padding: 20px 28px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.68rem; text-transform: uppercase;
+    letter-spacing: 2px; color: #9a9080; font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.fac-bc a { color: var(--gold); text-decoration: none; transition: color 0.2s; }
+.fac-bc a:hover { color: var(--navy); }
+.fac-bc i { font-size: 0.5rem; color: #c8b888; }
+
+/* ── CATEGORIES GRID ── */
+.fac-wrap {
+    max-width: 1300px; margin: 0 auto; padding: 64px 28px 100px;
+}
+
+.fac-section-intro {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; gap: 24px;
+    margin-bottom: 52px; flex-wrap: wrap;
+}
+.fac-intro-text .sec-label {
+    font-size: 0.65rem; text-transform: uppercase;
+    letter-spacing: 3px; color: var(--gold); font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+}
+.fac-intro-text .sec-label::before { content: ''; width: 28px; height: 1.5px; background: var(--gold); display: block; }
+.fac-intro-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem; font-weight: 700; color: var(--navy);
+    margin: 0; line-height: 1.1;
+}
+.fac-intro-desc {
+    max-width: 380px;
+    font-size: 0.85rem; color: var(--muted);
+    line-height: 1.75; font-family: 'DM Sans', sans-serif;
+}
+
+/* Category Cards */
+.fac-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.fac-card {
+    display: block; text-decoration: none;
+    position: relative; overflow: hidden;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+}
+.fac-card.visible {
+    opacity: 1; transform: translateY(0);
+}
+.fac-card:nth-child(1) { transition-delay: 0s; }
+.fac-card:nth-child(2) { transition-delay: 0.1s; }
+.fac-card:nth-child(3) { transition-delay: 0.2s; }
+.fac-card:nth-child(4) { transition-delay: 0.05s; }
+.fac-card:nth-child(5) { transition-delay: 0.15s; }
+.fac-card:nth-child(6) { transition-delay: 0.25s; }
+
+.fac-card:hover {
+    box-shadow: 0 20px 60px rgba(10,22,40,0.14);
+    transform: translateY(-6px) !important;
+}
+
+/* Cover image */
+.fac-card-img {
+    width: 100%; height: 240px;
+    overflow: hidden; position: relative;
+    background: #d5cfc0;
+}
+.fac-card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+}
+.fac-card:hover .fac-card-img img { transform: scale(1.08); }
+
+/* Large number watermark */
+.fac-card-num {
+    position: absolute;
+    top: 12px; right: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900;
+    color: rgba(255,255,255,0.12);
+    line-height: 1;
+    letter-spacing: -4px;
+    pointer-events: none; user-select: none;
+    transition: color 0.3s;
+}
+.fac-card:hover .fac-card-num { color: rgba(201,168,76,0.2); }
+
+/* Gold top accent bar */
+.fac-card-bar {
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--gold-lt));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+.fac-card:hover .fac-card-bar { transform: scaleX(1); }
+
+/* Card body */
+.fac-card-body { padding: 24px 26px 28px; }
+
+.fac-card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--navy); margin: 0 0 10px;
+    line-height: 1.2;
+}
+
+.fac-card-body p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; color: var(--muted);
+    line-height: 1.7; margin: 0 0 18px;
+}
+
+.fac-card-footer {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+.fac-card-items-count {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem; font-weight: 600;
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex; align-items: center; gap: 6px;
+}
+.fac-card-items-count i { color: var(--gold); }
+
+.fac-card-arrow {
+    width: 36px; height: 36px;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 0.85rem;
+    transition: all 0.25s;
+}
+.fac-card:hover .fac-card-arrow {
+    background: var(--gold); color: var(--navy);
+    transform: translateX(3px);
+}
+
+/* ── EMPTY STATE ── */
+.fac-empty {
+    text-align: center; padding: 80px 24px;
+    background: var(--white); border: 1px dashed rgba(0,0,0,0.1);
+}
+.fac-empty i { font-size: 3rem; color: #c8b888; display: block; margin-bottom: 16px; }
+.fac-empty h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 8px; }
+.fac-empty p  { font-size: 0.85rem; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+    .fac-grid { grid-template-columns: 1fr 1fr; }
+    .fac-hero-right { display: none; }
+}
+@media (max-width: 580px) {
+    .fac-grid { grid-template-columns: 1fr; }
+    .fac-wrap { padding: 40px 20px 60px; }
+    .fac-bc   { padding: 16px 20px; }
+    .fac-hero { padding: 56px 0 52px; }
+    .fac-hero-inner { padding: 0 20px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="fac-page">
+
+    {# ── PAGE HERO ── #}
+    <div class="fac-hero">
+        <div class="fac-hero-inner">
+            <div>
+                <div class="fac-hero-label">Infrastructure &amp; Resources</div>
+                <h1>Our <em>Facilities</em><br>&amp; Campus</h1>
+            </div>
+            <div class="fac-hero-right">
+                <div class="fac-hero-stat">
+                    <span class="hs-num">{{ categories|length }}</span>
+                    <span class="hs-lbl">Categories</span>
+                </div>
+                <div class="fac-hero-stat">
+                    <span class="hs-num">{{ total_items|default:"20" }}+</span>
+                    <span class="hs-lbl">Facilities</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# ── BREADCRUMB ── #}
+    <div class="fac-bc">
+        <a href="/">Home</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>Facilities</span>
+    </div>
+
+    {# ── CATEGORIES ── #}
+    <div class="fac-wrap">
+
+        <div class="fac-section-intro">
+            <div class="fac-intro-text">
+                <div class="sec-label">Explore</div>
+                <h2>World-Class<br>Infrastructure</h2>
+            </div>
+            <p class="fac-intro-desc">
+                Siddhartha Secondary School provides students with modern, well-equipped
+                facilities designed to support academic excellence, sports, and holistic growth.
+            </p>
+        </div>
+
+        {% if categories %}
+        <div class="fac-grid" id="facGrid">
+            {% for cat in categories %}
+            <a href="{% url 'facility_detail' cat.pk %}" class="fac-card">
+
+                {# Cover image #}
+                <div class="fac-card-img">
+                    {% if cat.cover_image %}
+                        <img src="{{ cat.cover_image.url }}" alt="{{ cat.title }}">
+                    {% else %}
+                        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#c8c2b4;color:#888;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;font-family:'DM Sans',sans-serif;">
+                            No Image
+                        </div>
+                    {% endif %}
+                    <div class="fac-card-num">{{ forloop.counter|stringformat:"02d" }}</div>
+                </div>
+
+                {# Gold accent bar #}
+                <div class="fac-card-bar"></div>
+
+                {# Body #}
+                <div class="fac-card-body">
+                    <h3>{{ cat.title }}</h3>
+                    <p>{{ cat.description|truncatewords:20 }}</p>
+                    <div class="fac-card-footer">
+                        <span class="fac-card-items-count">
+                            <i class="bi bi-grid-3x3-gap-fill"></i>
+                            {{ cat.items.count }} Item{{ cat.items.count|pluralize }}
+                        </span>
+                        <div class="fac-card-arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </a>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="fac-empty">
+            <i class="bi bi-buildings"></i>
+            <h3>No Facilities Yet</h3>
+            <p>Facility categories will appear here once added from the admin panel.</p>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var cards = document.querySelectorAll('.fac-card');
+    if (!('IntersectionObserver' in window)) {
+        cards.forEach(function(c) { c.classList.add('visible'); });
+        return;
+    }
+    var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                obs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    cards.forEach(function(c) { obs.observe(c); });
+    setTimeout(function() { cards.forEach(function(c) { c.classList.add('visible'); }); }, 1200);
+});
+</script>
+{% endblock %}

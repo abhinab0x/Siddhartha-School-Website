@@ -1,0 +1,673 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+/* ═══════════════════════════════════════════
+   FACILITY DETAIL — Category with items
+   Each item has description + dynamic images
+═══════════════════════════════════════════ */
+
+.fd-page { background: var(--cream); min-height: 100vh; }
+
+/* ── HERO ── */
+.fd-hero {
+    position: relative; height: 500px;
+    overflow: hidden; background: var(--navy);
+}
+.fd-hero-img {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    opacity: 0.48; transform: scale(1.04);
+    animation: fdZoom 16s ease-in-out alternate infinite;
+}
+@keyframes fdZoom { from{transform:scale(1.04);}to{transform:scale(1.00);} }
+
+.fd-hero::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background:
+        linear-gradient(to right, rgba(10,22,40,0.97) 0%, rgba(10,22,40,0.72) 50%, rgba(10,22,40,0.28) 100%),
+        linear-gradient(to top, rgba(10,22,40,0.92) 0%, transparent 55%);
+}
+
+.fd-hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1300px; margin: 0 auto; padding: 0 28px;
+    height: 100%; display: flex; flex-direction: column;
+    justify-content: flex-end; padding-bottom: 52px;
+}
+
+.fd-bc {
+    position: absolute; top: 28px; left: 50%;
+    transform: translateX(-50%);
+    width: 100%; max-width: 1300px; padding: 0 28px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.65rem; text-transform: uppercase;
+    letter-spacing: 2px; color: rgba(255,255,255,0.35);
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+}
+.fd-bc a { color: var(--gold); text-decoration: none; opacity: 0.75; transition: opacity 0.2s; }
+.fd-bc a:hover { opacity: 1; }
+.fd-bc i { font-size: 0.5rem; color: rgba(255,255,255,0.2); }
+
+.fd-hero-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.62rem; text-transform: uppercase;
+    letter-spacing: 4px; color: var(--gold); font-weight: 700;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+}
+.fd-hero-label::before { content: ''; width: 28px; height: 1.5px; background: var(--gold); display: block; }
+
+.fd-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    font-weight: 900; color: var(--white);
+    line-height: 1.05; letter-spacing: -1px;
+    margin: 0 0 16px; max-width: 680px;
+}
+
+.fd-hero-pills { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.fd-hero-pill {
+    display: flex; align-items: center; gap: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.74rem; color: rgba(255,255,255,0.5);
+}
+.fd-hero-pill i { color: var(--gold); font-size: 0.85rem; }
+.fd-hero-pill strong { color: rgba(255,255,255,0.8); }
+
+/* ── PAGE BODY ── */
+.fd-body {
+    max-width: 1300px; margin: 0 auto;
+    padding: 60px 28px 100px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 48px;
+    align-items: start;
+}
+
+/* ══════════════════════════════════════════
+   LEFT: ITEMS LIST
+══════════════════════════════════════════ */
+.fd-items-col {}
+
+/* Section header */
+.fd-col-header {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid rgba(0,0,0,0.07);
+}
+.fd-col-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--navy); margin: 0;
+}
+.fd-col-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem; text-transform: uppercase;
+    letter-spacing: 1.5px; font-weight: 700;
+    color: var(--gold); background: rgba(201,168,76,0.1);
+    padding: 4px 12px; border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 2px;
+}
+
+/* ── ITEM CARD ── */
+.fd-item {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.07);
+    margin-bottom: 32px;
+    overflow: hidden;
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fd-item:nth-child(1) { transition-delay: 0s; }
+.fd-item:nth-child(2) { transition-delay: 0.1s; }
+.fd-item:nth-child(3) { transition-delay: 0.2s; }
+.fd-item:nth-child(4) { transition-delay: 0.3s; }
+.fd-item.visible { opacity: 1; transform: translateY(0); }
+
+/* Gold top bar */
+.fd-item-bar {
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--gold-lt));
+}
+
+/* Item header */
+.fd-item-head {
+    padding: 22px 28px 0;
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 16px;
+}
+.fd-item-head h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--navy); margin: 0;
+}
+.fd-item-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: rgba(10,22,40,0.06); line-height: 1;
+    flex-shrink: 0; letter-spacing: -2px;
+    user-select: none;
+}
+
+/* Description */
+.fd-item-desc {
+    padding: 14px 28px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; color: #4a5568;
+    line-height: 1.85; margin: 0;
+}
+
+/* ── GALLERY inside item — dynamic by count ── */
+.fd-item-gallery { padding: 0 28px 28px; }
+
+.fd-item-gallery-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.6rem; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--muted); font-weight: 700;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+}
+.fd-item-gallery-label::before {
+    content: ''; width: 20px; height: 1px; background: var(--muted); display: block;
+}
+
+/* 1 image — full wide */
+.g-layout-1 {
+    height: 380px; border-radius: 4px;
+    overflow: hidden; position: relative; cursor: pointer;
+}
+.g-layout-1 img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+}
+.g-layout-1:hover img { transform: scale(1.04); }
+
+/* 2 images — side by side */
+.g-layout-2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.g-layout-2 .g-img { height: 300px; }
+
+/* 3 images — big left + 2 stacked right */
+.g-layout-3 {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    grid-template-rows: 190px 190px;
+    gap: 10px;
+}
+.g-layout-3 .g-img:first-child { grid-row: span 2; }
+
+/* 4 images — 2x2 */
+.g-layout-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 200px;
+    gap: 10px;
+}
+
+/* 5+ images — 1 hero + row of thumbs */
+.g-layout-many {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 240px 160px;
+    gap: 10px;
+}
+.g-layout-many .g-img:first-child { grid-column: span 2; }
+
+/* shared image wrapper */
+.g-img {
+    border-radius: 4px; overflow: hidden;
+    position: relative; cursor: pointer;
+    background: #d0cbbf;
+}
+.g-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.g-img:hover img { transform: scale(1.06); }
+
+/* hover overlay */
+.g-img .g-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,22,40,0.35);
+    opacity: 0; transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center;
+}
+.g-img:hover .g-overlay { opacity: 1; }
+.g-img .g-overlay i {
+    font-size: 1.4rem; color: #fff;
+    background: rgba(201,168,76,0.75);
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* "+N more" overlay */
+.g-more {
+    position: absolute; inset: 0;
+    background: rgba(10,22,40,0.75);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2px;
+}
+.g-more-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900; color: #fff; line-height: 1;
+}
+.g-more-lbl {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.58rem; text-transform: uppercase;
+    letter-spacing: 2px; color: rgba(255,255,255,0.55); font-weight: 600;
+}
+
+/* no images in item */
+.g-no-img {
+    text-align: center; padding: 28px;
+    background: var(--cream); border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem; color: var(--muted);
+    border: 1px dashed rgba(0,0,0,0.08);
+}
+.g-no-img i { display: block; font-size: 1.8rem; color: #c8b888; margin-bottom: 6px; }
+
+/* empty items state */
+.fd-no-items {
+    text-align: center; padding: 64px 24px;
+    background: var(--white); border: 1px dashed rgba(0,0,0,0.1);
+}
+.fd-no-items i { font-size: 3rem; color: #c8b888; display: block; margin-bottom: 14px; }
+.fd-no-items h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); margin-bottom: 8px; }
+.fd-no-items p { font-size: 0.83rem; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+
+/* ══════════════════════════════════════════
+   RIGHT SIDEBAR
+══════════════════════════════════════════ */
+.fd-sidebar {}
+
+.fd-about-card {
+    background: var(--navy); padding: 26px;
+    margin-bottom: 18px; position: relative; overflow: hidden;
+}
+.fd-about-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--gold-lt));
+}
+.fd-about-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--white); margin: 0 0 12px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex; align-items: center; gap: 8px;
+}
+.fd-about-card h3 i { color: var(--gold); }
+.fd-about-card p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; color: rgba(255,255,255,0.5);
+    line-height: 1.8; margin: 0;
+}
+
+.fd-nav-card {
+    background: var(--white); border: 1px solid rgba(0,0,0,0.07);
+    overflow: hidden; margin-bottom: 18px;
+}
+.fd-nav-card-header {
+    padding: 14px 20px; border-bottom: 1px solid rgba(0,0,0,0.06);
+    background: var(--cream);
+}
+.fd-nav-card-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; font-weight: 700; color: var(--navy); margin: 0;
+}
+.fd-nav-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; border-bottom: 1px solid rgba(0,0,0,0.04);
+    text-decoration: none; color: inherit; transition: background 0.15s;
+}
+.fd-nav-link:last-child { border-bottom: none; }
+.fd-nav-link:hover { background: var(--cream); }
+.fd-nav-link.active-cat { background: rgba(201,168,76,0.07); border-left: 3px solid var(--gold); }
+.fd-nav-link span { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; color: var(--navy); }
+.fd-nav-link.active-cat span { font-weight: 700; }
+.fd-nav-link i { font-size: 0.65rem; color: var(--muted); transition: color 0.2s; }
+.fd-nav-link:hover i { color: var(--gold); }
+
+.fd-back-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 20px; background: var(--navy);
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px;
+    transition: all 0.2s;
+}
+.fd-back-btn i { color: var(--gold); }
+.fd-back-btn:hover { color: var(--white); background: #0f2040; }
+
+/* ══════════════════════════════════════════
+   LIGHTBOX
+══════════════════════════════════════════ */
+#fdLightbox {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(4,16,31,0.95);
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+}
+#fdLightbox.open { display: flex; }
+.lb-content {
+    position: relative; max-width: 92vw; max-height: 92vh;
+    display: flex; align-items: center; gap: 16px;
+}
+.lb-img { max-width: 85vw; max-height: 85vh; object-fit: contain; border-radius: 4px; box-shadow: 0 24px 80px rgba(0,0,0,0.6); }
+.lb-close { position: absolute; top: -44px; right: 0; background: none; border: none; color: rgba(255,255,255,0.55); font-size: 1.8rem; cursor: pointer; line-height: 1; transition: color 0.2s; }
+.lb-close:hover { color: #fff; }
+.lb-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff; border-radius: 50%; width: 44px; height: 44px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+.lb-btn:hover { background: rgba(201,168,76,0.4); border-color: var(--gold); }
+.lb-counter { position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%); font-family: 'DM Sans', sans-serif; font-size: 0.7rem; color: rgba(255,255,255,0.35); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+    .fd-body { grid-template-columns: 1fr; }
+    .fd-sidebar { order: -1; }
+    .fd-nav-card { display: none; }
+    .fd-hero { height: 420px; }
+}
+@media (max-width: 600px) {
+    .fd-hero { height: 360px; }
+    .fd-hero h1 { font-size: 2rem; }
+    .fd-body { padding: 32px 16px 60px; }
+    .fd-item-head, .fd-item-desc, .fd-item-gallery { padding-left: 18px; padding-right: 18px; }
+    .g-layout-2 { grid-template-columns: 1fr; }
+    .g-layout-2 .g-img { height: 240px; }
+    .g-layout-3 { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .g-layout-3 .g-img { height: 220px; }
+    .g-layout-3 .g-img:first-child { grid-row: span 1; }
+    .g-layout-4 { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .g-layout-4 .g-img { height: 210px; }
+    .g-layout-many { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .g-layout-many .g-img { height: 210px; }
+    .g-layout-many .g-img:first-child { grid-column: span 1; height: 240px; }
+    .g-layout-1 { height: 260px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="fd-page">
+
+    {# ── HERO ── #}
+    <div class="fd-hero">
+        <div class="fd-hero-img"
+             style="{% if category.cover_image %}background-image:url('{{ category.cover_image.url }}');{% else %}background:var(--navy-2);{% endif %}">
+        </div>
+
+        <div class="fd-bc">
+            <a href="/">Home</a><i class="bi bi-chevron-right"></i>
+            <a href="{% url 'facility_list' %}">Facilities</a><i class="bi bi-chevron-right"></i>
+            <span style="color:rgba(255,255,255,0.65);">{{ category.title }}</span>
+        </div>
+
+        <div class="fd-hero-inner">
+            <div class="fd-hero-label">Facility Category</div>
+            <h1>{{ category.title }}</h1>
+            <div class="fd-hero-pills">
+                <div class="fd-hero-pill">
+                    <i class="bi bi-grid-3x3-gap-fill"></i>
+                    <strong>{{ items|length }}</strong>
+                    <span>Facilit{{ items|length|pluralize:"y,ies" }}</span>
+                </div>
+                <div class="fd-hero-pill">
+                    <i class="bi bi-buildings-fill"></i>
+                    <span>Siddhartha Secondary School</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# ── BODY ── #}
+    <div class="fd-body">
+
+        {# LEFT: ITEMS #}
+        <div class="fd-items-col">
+
+            <div class="fd-col-header">
+                <h2>Available Facilities</h2>
+                <span class="fd-col-tag">{{ items|length }} Total</span>
+            </div>
+
+            {% for item in items %}
+            <div class="fd-item" id="item-{{ item.pk }}">
+                <div class="fd-item-bar"></div>
+
+                <div class="fd-item-head">
+                    <h3>{{ item.title }}</h3>
+                    <span class="fd-item-num">{{ forloop.counter|stringformat:"02d" }}</span>
+                </div>
+
+                <p class="fd-item-desc">{{ item.description }}</p>
+
+                {# Dynamic image gallery #}
+                {% with imgs=item.images.all img_count=item.images.count %}
+                {% if img_count > 0 %}
+                <div class="fd-item-gallery">
+                    <div class="fd-item-gallery-label">
+                        {{ img_count }} Photo{{ img_count|pluralize }}
+                    </div>
+
+                    {% if img_count == 1 %}
+                    {# ── 1 IMAGE: full wide ── #}
+                    <div class="g-layout-1 g-lb-trigger"
+                         data-item="{{ item.pk }}"
+                         data-index="0">
+                        <img src="{{ imgs.0.image.url }}" alt="{{ item.title }}">
+                        <div class="g-overlay"><i class="bi bi-zoom-in"></i></div>
+                    </div>
+
+                    {% elif img_count == 2 %}
+                    {# ── 2 IMAGES: side by side ── #}
+                    <div class="g-layout-2">
+                        {% for img in imgs %}
+                        <div class="g-img g-lb-trigger"
+                             data-item="{{ item.pk }}"
+                             data-index="{{ forloop.counter0 }}">
+                            <img src="{{ img.image.url }}" alt="{{ item.title }}">
+                            <div class="g-overlay"><i class="bi bi-zoom-in"></i></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    {% elif img_count == 3 %}
+                    {# ── 3 IMAGES: big left + 2 stacked ── #}
+                    <div class="g-layout-3">
+                        {% for img in imgs %}
+                        <div class="g-img g-lb-trigger"
+                             data-item="{{ item.pk }}"
+                             data-index="{{ forloop.counter0 }}">
+                            <img src="{{ img.image.url }}" alt="{{ item.title }}">
+                            <div class="g-overlay"><i class="bi bi-zoom-in"></i></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    {% elif img_count == 4 %}
+                    {# ── 4 IMAGES: 2x2 grid ── #}
+                    <div class="g-layout-4">
+                        {% for img in imgs %}
+                        <div class="g-img g-lb-trigger"
+                             data-item="{{ item.pk }}"
+                             data-index="{{ forloop.counter0 }}">
+                            <img src="{{ img.image.url }}" alt="{{ item.title }}">
+                            <div class="g-overlay"><i class="bi bi-zoom-in"></i></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    {% else %}
+                    {# ── 5+ IMAGES: hero + 4 thumbs, last shows "+N" ── #}
+                    <div class="g-layout-many">
+                        {% for img in imgs %}
+                        {% if forloop.counter <= 5 %}
+                        <div class="g-img g-lb-trigger"
+                             data-item="{{ item.pk }}"
+                             data-index="{{ forloop.counter0 }}">
+                            <img src="{{ img.image.url }}" alt="{{ item.title }}">
+                            {% if forloop.counter == 5 and img_count > 5 %}
+                            <div class="g-more">
+                                <span class="g-more-num">+{{ img_count|add:"-4" }}</span>
+                                <span class="g-more-lbl">More Photos</span>
+                            </div>
+                            {% else %}
+                            <div class="g-overlay"><i class="bi bi-zoom-in"></i></div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                </div>
+                {% endif %}
+                {% endwith %}
+
+            </div>{# end fd-item #}
+
+            {% empty %}
+            <div class="fd-no-items">
+                <i class="bi bi-buildings"></i>
+                <h3>No Facilities Yet</h3>
+                <p>Facility items will appear here once added from the admin panel.</p>
+            </div>
+            {% endfor %}
+
+        </div>{# end fd-items-col #}
+
+        {# RIGHT SIDEBAR #}
+        <div class="fd-sidebar">
+
+            <div class="fd-about-card">
+                <h3><i class="bi bi-info-circle"></i> About This Category</h3>
+                <p>{{ category.description|default:"A state-of-the-art facility category at Siddhartha Secondary School, designed to support student learning and development." }}</p>
+            </div>
+
+            {% if other_categories %}
+            <div class="fd-nav-card">
+                <div class="fd-nav-card-header"><h4>Other Facilities</h4></div>
+                {% for other in other_categories %}
+                <a href="{% url 'facility_detail' other.pk %}"
+                   class="fd-nav-link {% if other.pk == category.pk %}active-cat{% endif %}">
+                    <span>{{ other.title }}</span>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <a href="{% url 'facility_list' %}" class="fd-back-btn">
+                <i class="bi bi-arrow-left"></i>
+                Back to All Facilities
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{# ── LIGHTBOX ── #}
+<div id="fdLightbox">
+    <div class="lb-content">
+        <button class="lb-close" id="lbClose">&times;</button>
+        <button class="lb-btn" id="lbPrev"><i class="bi bi-chevron-left"></i></button>
+        <img class="lb-img" id="lbImg" src="" alt="">
+        <button class="lb-btn" id="lbNext"><i class="bi bi-chevron-right"></i></button>
+        <div class="lb-counter" id="lbCounter"></div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    /* Build per-item image map from Django template */
+    var itemImages = {
+        {% for item in items %}
+        "{{ item.pk }}": [
+            {% for img in item.images.all %}
+            "{{ img.image.url }}"{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ]{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    };
+
+    var lb        = document.getElementById('fdLightbox');
+    var lbImg     = document.getElementById('lbImg');
+    var lbClose   = document.getElementById('lbClose');
+    var lbPrev    = document.getElementById('lbPrev');
+    var lbNext    = document.getElementById('lbNext');
+    var lbCounter = document.getElementById('lbCounter');
+    var currentImages = [];
+    var currentIdx    = 0;
+
+    function openAt(images, idx) {
+        currentImages = images;
+        currentIdx    = ((idx % images.length) + images.length) % images.length;
+        lbImg.src     = currentImages[currentIdx];
+        lbCounter.textContent = (currentIdx + 1) + ' / ' + currentImages.length;
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lbPrev.style.display = images.length > 1 ? '' : 'none';
+        lbNext.style.display = images.length > 1 ? '' : 'none';
+    }
+
+    function close() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.g-lb-trigger').forEach(function (el) {
+        el.addEventListener('click', function () {
+            var itemPk = el.getAttribute('data-item');
+            var idx    = parseInt(el.getAttribute('data-index') || '0', 10);
+            var imgs   = itemImages[itemPk] || [];
+            if (imgs.length) openAt(imgs, idx);
+        });
+    });
+
+    /* Also wire the single-image layout */
+    document.querySelectorAll('.g-layout-1.g-lb-trigger').forEach(function (el) {
+        el.addEventListener('click', function () {
+            var itemPk = el.getAttribute('data-item');
+            var imgs   = itemImages[itemPk] || [];
+            if (imgs.length) openAt(imgs, 0);
+        });
+    });
+
+    lbClose.addEventListener('click', close);
+    lbPrev.addEventListener('click', function () { openAt(currentImages, currentIdx - 1); });
+    lbNext.addEventListener('click', function () { openAt(currentImages, currentIdx + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+
+    document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape')     close();
+        if (e.key === 'ArrowLeft')  openAt(currentImages, currentIdx - 1);
+        if (e.key === 'ArrowRight') openAt(currentImages, currentIdx + 1);
+    });
+
+    /* Scroll reveal for items */
+    var items = document.querySelectorAll('.fd-item');
+    if (!('IntersectionObserver' in window)) {
+        items.forEach(function (i) { i.classList.add('visible'); });
+        return;
+    }
+    var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+        });
+    }, { threshold: 0.08 });
+    items.forEach(function (i) { obs.observe(i); });
+    setTimeout(function () { items.forEach(function (i) { i.classList.add('visible'); }); }, 1400);
+})();
+</script>
+{% endblock %}
