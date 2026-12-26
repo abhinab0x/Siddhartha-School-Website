@@ -18,7 +18,7 @@
     display: inline-flex; align-items: center; gap: 8px;
     font-size: 0.68rem; text-transform: uppercase;
     letter-spacing: 3px; color: #5a7a9a;
-    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-family: var(--body-font); font-weight: 700;
     margin-bottom: 10px;
 }
 .d-label::before, .d-label::after {
@@ -26,7 +26,7 @@
 }
 
 .dept-heading h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: clamp(1.9rem, 4vw, 2.8rem);
     font-weight: 900; color: #0a1628;
     line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.3px;
@@ -35,7 +35,7 @@
 
 .dept-heading p {
     font-size: 0.88rem; color: #7a8a9e;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     max-width: 460px; line-height: 1.65; margin: 0;
 }
 
@@ -98,7 +98,7 @@
     border: 1px solid rgba(255,255,255,0.15);
     backdrop-filter: blur(6px);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 0.85rem; font-weight: 700; color: #fff;
 }
 
@@ -113,7 +113,7 @@
     box-shadow: 0 0 0 2px rgba(74,222,128,0.3);
 }
 .dept-hod-name {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.72rem; color: rgba(255,255,255,0.85);
     font-weight: 500;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -136,13 +136,13 @@
 }
 
 .dept-name {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.1rem; font-weight: 700;
     color: #0a1628; margin: 0 0 8px; line-height: 1.3;
 }
 
 .dept-desc {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.8rem; color: #7a8a9e;
     line-height: 1.6; margin: 0; flex: 1;
 }
@@ -156,7 +156,7 @@
 
 .dept-explore {
     display: inline-flex; align-items: center; gap: 7px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.77rem; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.8px;
     color: #0a1628; text-decoration: none;
@@ -180,7 +180,7 @@
     border-radius: 16px; border: 1px dashed #cdd5e0;
 }
 .dept-empty i { font-size: 3rem; color: #c0ccd8; display: block; margin-bottom: 16px; }
-.dept-empty h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #0a1628; margin-bottom: 8px; }
+.dept-empty h3 { font-family: var(--heading-font); font-size: 1.3rem; color: #0a1628; margin-bottom: 8px; }
 .dept-empty p  { font-size: 0.85rem; color: #8a96a3; margin: 0; }
 
 /* ── RESPONSIVE ── */

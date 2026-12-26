@@ -17,7 +17,7 @@
     display: flex; align-items: center; gap: 8px;
     font-size: 0.68rem; text-transform: uppercase;
     letter-spacing: 2px; color: #9a8a7a;
-    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-family: var(--body-font); font-weight: 600;
     margin-bottom: 48px;
 }
 .prayer-breadcrumb a { color: #b07d3a; text-decoration: none; transition: color 0.2s; }
@@ -44,7 +44,7 @@
     display: inline-flex; align-items: center; gap: 10px;
     font-size: 0.68rem; text-transform: uppercase;
     letter-spacing: 3px; color: #b07d3a;
-    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-family: var(--body-font); font-weight: 700;
     margin-bottom: 14px;
 }
 .prayer-page-label::before, .prayer-page-label::after {
@@ -56,7 +56,7 @@
 }
 
 .prayer-heading h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 900; color: #3a2010;
     line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.4px;
@@ -65,7 +65,7 @@
 .prayer-heading h1 .evening-word { color: #5a3db8; }
 
 .prayer-heading p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.9rem; color: #8a7060;
     line-height: 1.75; margin: 0 auto;
     max-width: 480px;
@@ -81,7 +81,7 @@
     display: flex; align-items: center; gap: 9px;
     padding: 11px 28px; border-radius: 50px;
     border: 2px solid transparent;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.82rem; font-weight: 700;
     text-transform: uppercase; letter-spacing: 1px;
     cursor: pointer; transition: all 0.25s;
@@ -154,12 +154,12 @@
 
 .mh-text { position: relative; z-index: 1; }
 .mh-text h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.9rem; font-weight: 900;
     color: #fff; margin: 0 0 6px;
 }
 .mh-text p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.8rem; color: rgba(255,255,255,0.75);
     text-transform: uppercase; letter-spacing: 2px;
     font-weight: 600; margin: 0;
@@ -174,14 +174,14 @@
     letter-spacing: 2.5px; font-weight: 700;
     padding: 4px 12px; border-radius: 20px;
     margin-bottom: 20px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
 }
 .lang-nepali  { background: rgba(220,60,50,0.1);  color: #dc3c32; }
 .lang-english { background: rgba(74,111,212,0.1);  color: #4a6fd4; }
 
 /* prayer lines */
 .prayer-lines {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.05rem; color: #3a2a1a;
     line-height: 2.2;
     margin: 0 0 36px;
@@ -201,7 +201,7 @@
 
 /* translation */
 .prayer-translation {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.875rem; color: #6a5848;
     line-height: 1.95;
     margin: 0;
@@ -242,19 +242,19 @@
 }
 .eh-text { position: relative; z-index: 1; }
 .eh-text h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.9rem; font-weight: 900;
     color: #fff; margin: 0 0 6px;
 }
 .eh-text p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.8rem; color: rgba(255,255,255,0.7);
     text-transform: uppercase; letter-spacing: 2px;
     font-weight: 600; margin: 0;
 }
 
 .prayer-lines-evening {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.05rem; color: #2a1a3a;
     line-height: 2.2;
     margin: 0 0 36px;
@@ -266,7 +266,7 @@
 }
 
 .prayer-translation-evening {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.875rem; color: #5a4a6a;
     line-height: 1.95;
     margin: 0;
@@ -297,7 +297,7 @@
 .pni-evening { background: rgba(124,92,191,0.12); color: #7c5cbf; }
 
 .prayer-note-text {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.8rem; color: #7a6a5a; line-height: 1.65;
 }
 .prayer-note-text strong { color: #3a2a1a; font-weight: 600; }
@@ -320,12 +320,12 @@
 }
 
 .prayer-banner h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.5rem; font-weight: 800; color: #fff;
     margin: 0 0 10px; position: relative; z-index: 1;
 }
 .prayer-banner p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.85rem; color: rgba(255,255,255,0.6);
     margin: 0 auto 24px; max-width: 400px;
     line-height: 1.65; position: relative; z-index: 1;
@@ -335,7 +335,7 @@
     background: rgba(255,255,255,0.15);
     border: 1.5px solid rgba(255,255,255,0.3);
     color: #fff; border-radius: 50px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.8rem; font-weight: 700;
     text-transform: uppercase; letter-spacing: 1px;
     padding: 11px 24px; text-decoration: none;

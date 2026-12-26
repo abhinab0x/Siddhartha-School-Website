@@ -18,7 +18,7 @@
     display: inline-flex; align-items: center; gap: 8px;
     font-size: 0.68rem; text-transform: uppercase;
     letter-spacing: 3px; color: #5a7a9a;
-    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-family: var(--body-font); font-weight: 700;
     margin-bottom: 10px;
 }
 .c-label::before, .c-label::after {
@@ -26,7 +26,7 @@
 }
 
 .cal-heading h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: clamp(1.9rem, 4vw, 2.8rem);
     font-weight: 900; color: #0a1628;
     line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.3px;
@@ -35,7 +35,7 @@
 
 .cal-heading p {
     font-size: 0.88rem; color: #7a8a9e;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     max-width: 440px; line-height: 1.65; margin: 0;
 }
 
@@ -50,7 +50,7 @@
     padding: 8px 16px; border-radius: 50px;
     border: 1.5px solid #e0e8f0;
     background: #fff; color: #7a8a9e;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.76rem; font-weight: 600;
     text-transform: uppercase; letter-spacing: 0.8px;
     cursor: pointer; transition: all 0.2s;
@@ -74,7 +74,7 @@
 /* month separator */
 .cal-month-sep {
     display: flex; align-items: center; gap: 14px;
-    margin: 32px 0 16px; font-family: 'Playfair Display', serif;
+    margin: 32px 0 16px; font-family: var(--heading-font);
     font-size: 0.9rem; font-weight: 700; color: #0a1628;
 }
 .cal-month-sep:first-child { margin-top: 0; }
@@ -123,14 +123,14 @@
 }
 
 .cal-day {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.7rem; font-weight: 700;
     color: #0a1628; line-height: 1;
 }
 .cal-month-label {
     font-size: 0.58rem; text-transform: uppercase;
     letter-spacing: 1.5px; color: #8a96a3;
-    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-family: var(--body-font); font-weight: 600;
     margin-top: 3px;
 }
 
@@ -163,21 +163,21 @@
 .tag-meeting  { background: rgba(230,126,34,0.1);  color: #e67e22; }
 
 .cal-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 0.98rem; font-weight: 700;
     color: #0a1628; margin: 0; line-height: 1.35;
 }
 
 .cal-meta {
     display: flex; gap: 14px; flex-wrap: wrap;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.74rem; color: #8a96a3;
 }
 .cal-meta span { display: flex; align-items: center; gap: 5px; }
 .cal-meta i { font-size: 0.72rem; }
 
 .cal-desc {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.78rem; color: #6a7a8e;
     line-height: 1.55; margin: 0;
     display: -webkit-box;
@@ -198,7 +198,7 @@
     display: flex; align-items: center; gap: 5px;
     background: rgba(192,57,43,0.08);
     color: #c0392b;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.62rem; font-weight: 800;
     text-transform: uppercase; letter-spacing: 1px;
     padding: 5px 10px; border-radius: 8px;
@@ -213,7 +213,7 @@
     border: 1px dashed #cdd5e0;
 }
 .cal-empty i { font-size: 3rem; color: #c0ccd8; display: block; margin-bottom: 16px; }
-.cal-empty h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #0a1628; margin-bottom: 8px; }
+.cal-empty h3 { font-family: var(--heading-font); font-size: 1.3rem; color: #0a1628; margin-bottom: 8px; }
 .cal-empty p  { font-size: 0.85rem; color: #8a96a3; margin: 0; }
 
 /* ── RESPONSIVE ── */
@@ -276,7 +276,7 @@
         <div class="cal-month-sep">
             <span>{{ month.grouper }}</span>
             <div class="cal-month-line"></div>
-            <span style="font-family:'DM Sans',sans-serif;font-size:0.68rem;color:#a0aab4;font-weight:600;white-space:nowrap;">
+            <span style="font-family:var(--body-font);font-size:0.68rem;color:#a0aab4;font-weight:600;white-space:nowrap;">
                 {{ month.list|length }} event{{ month.list|length|pluralize }}
             </span>
         </div>

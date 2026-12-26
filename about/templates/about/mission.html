@@ -3,7 +3,6 @@
 
 {% block extra_css %}
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 /* =============================================
    MISSION & VISION PAGE
@@ -18,7 +17,7 @@
     display: flex; align-items: center; gap: 8px;
     font-size: 0.68rem; text-transform: uppercase;
     letter-spacing: 2px; color: #8a96b8;
-    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-family: var(--body-font); font-weight: 600;
     margin-bottom: 52px;
 }
 .mv-breadcrumb a { color: #4a6fd4; text-decoration: none; transition: color 0.2s; }
@@ -34,7 +33,7 @@
     display: inline-flex; align-items: center; gap: 8px;
     font-size: 0.68rem; text-transform: uppercase;
     letter-spacing: 3px; color: #4a6fd4;
-    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-family: var(--body-font); font-weight: 700;
     margin-bottom: 14px;
 }
 .mv-page-label::before, .mv-page-label::after {
@@ -46,7 +45,7 @@
 }
 
 .mv-heading h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: clamp(2rem, 5vw, 3.2rem);
     font-weight: 900; color: #0f1f5c;
     line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.5px;
@@ -56,7 +55,7 @@
 .mv-heading h1 .amp { color: #b0bace; font-weight: 400; }
 
 .mv-heading p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.92rem; color: #6a7a9e;
     line-height: 1.75; margin: 0 auto;
     max-width: 520px;
@@ -105,14 +104,14 @@
 }
 
 .mission-accent-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.8rem; font-weight: 900;
     color: #fff; line-height: 1.1; margin: 0;
     position: relative; z-index: 1;
 }
 
 .mission-accent-sub {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.78rem; color: rgba(255,255,255,0.75);
     font-weight: 500; margin: 0;
     position: relative; z-index: 1;
@@ -130,20 +129,20 @@
 .mission-content { padding: 44px 48px; }
 
 .mission-content h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.5rem; font-weight: 700;
     color: #0f1f5c; margin: 0 0 16px;
 }
 
 .mission-content .lead-text {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 1rem; color: #4a5568;
     line-height: 1.85; margin: 0 0 28px;
     font-weight: 500;
 }
 
 .mission-content p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.875rem; color: #6a7a8e;
     line-height: 1.85; margin: 0 0 20px;
 }
@@ -166,7 +165,7 @@
 .mp-dot.blue    { background: rgba(59,130,246,0.12);  color: #3b82f6; }
 
 .mp-text {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.84rem; color: #4a5568; line-height: 1.6;
 }
 .mp-text strong { color: #0f1f5c; font-weight: 600; }
@@ -189,20 +188,20 @@
 .vision-content { padding: 44px 48px; }
 
 .vision-content h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.5rem; font-weight: 700;
     color: #0f1f5c; margin: 0 0 16px;
 }
 
 .vision-content .lead-text {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 1rem; color: #4a5568;
     line-height: 1.85; margin: 0 0 28px;
     font-weight: 500;
 }
 
 .vision-content p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.875rem; color: #6a7a8e;
     line-height: 1.85; margin: 0 0 20px;
 }
@@ -228,14 +227,14 @@
 }
 
 .vision-accent-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.8rem; font-weight: 900;
     color: #fff; line-height: 1.1; margin: 0;
     position: relative; z-index: 1;
 }
 
 .vision-accent-sub {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.78rem; color: rgba(255,255,255,0.7);
     font-weight: 500; margin: 0;
     position: relative; z-index: 1;
@@ -267,7 +266,7 @@
 .vg-icon.green  { background: rgba(16,185,129,0.12);  color: #10b981; }
 
 .vg-text {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.84rem; color: #4a5568; line-height: 1.6;
 }
 .vg-text strong { color: #0f1f5c; font-weight: 600; }
@@ -283,10 +282,10 @@
 .values-eyebrow span {
     font-size: 0.68rem; text-transform: uppercase;
     letter-spacing: 3px; color: #4a6fd4;
-    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-family: var(--body-font); font-weight: 700;
 }
 .values-eyebrow h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.7rem; font-weight: 800;
     color: #0f1f5c; margin: 8px 0 0;
 }
@@ -323,13 +322,13 @@
 .vi-rose    { background: linear-gradient(135deg, #f43f5e, #fb7185); color: #fff; }
 
 .val-name {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 0.9rem; font-weight: 700;
     color: #0f1f5c; margin: 0 0 6px;
 }
 
 .val-desc {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.72rem; color: #8a9ab8;
     line-height: 1.5; margin: 0;
 }
@@ -364,13 +363,13 @@
 .mvb-text { position: relative; z-index: 1; }
 
 .mvb-text h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.6rem; font-weight: 800; color: #fff;
     margin: 0 0 10px; line-height: 1.2;
 }
 
 .mvb-text p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.88rem; color: rgba(255,255,255,0.6);
     margin: 0; line-height: 1.65; max-width: 420px;
 }
@@ -384,7 +383,7 @@
 .mvb-btn-white {
     display: inline-flex; align-items: center; gap: 8px;
     background: #fff; color: #0f1f5c;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.82rem; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.8px;
     padding: 12px 24px; border-radius: 50px;
@@ -397,7 +396,7 @@
     display: inline-flex; align-items: center; gap: 8px;
     background: transparent; color: rgba(255,255,255,0.85);
     border: 1.5px solid rgba(255,255,255,0.3);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.82rem; font-weight: 600;
     text-transform: uppercase; letter-spacing: 0.8px;
     padding: 12px 24px; border-radius: 50px;

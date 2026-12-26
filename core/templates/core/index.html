@@ -10,15 +10,10 @@
 
 <section class="hero">
 
-    <div class="hero-bg"
-         style="background-image: url('{% static 'core/images/hero-school.jpg' %}');">
-    </div>
-
     <div class="hero-content">
 
         <div class="hero-text">
             <div class="hero-badge">
-                <i class="bi bi-star-fill"></i>
                 <span>NEB Affiliated &nbsp;·&nbsp; Est. 1990</span>
             </div>
 
@@ -39,54 +34,40 @@
                     Apply for Admission
                 </a>
                 <a href="{% url 'contact' %}"
-                   class="btn-outline"
-                   style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);">
+                   class="btn-outline">
                     <i class="bi bi-chat-dots"></i>
                     Enquire
                 </a>
             </div>
         </div>
 
-        {# Stats card — right side (hidden on mobile) #}
-        <div class="hero-stats">
-            <div class="stats-card">
-                <div class="stats-card-title">Our School at a Glance</div>
-
-                <div class="hero-img-placeholder">
-                     <img src="{% static 'core/images/hero-school.jpg' %}" alt="School Building"> 
-                    
-                </div>
-
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <span class="stat-number" data-target="30" data-suffix="+">30+</span>
-                        <span class="stat-label">Years of Excellence</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number" data-target="1200" data-suffix="+">1200+</span>
-                        <span class="stat-label">Students Enrolled</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number" data-target="60" data-suffix="+">60+</span>
-                        <span class="stat-label">Qualified Faculty</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number" data-target="95" data-suffix="%">95%</span>
-                        <span class="stat-label">Board Pass Rate</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="scroll-hint">
-        <i class="bi bi-chevron-double-down"></i>
-        <span>Scroll</span>
+        <figure class="hero-media">
+            <img src="{% static 'core/images/hero-school.jpg' %}" alt="Siddhartha Secondary School campus" width="2048" height="1160" fetchpriority="high">
+            <figcaption><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Sundar-Haraincha, Koshi</figcaption>
+        </figure>
     </div>
 </section>
 
-
+<section class="school-stats" aria-label="Our school at a glance">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <span class="stat-number">30+</span>
+            <span class="stat-label">Years of Excellence</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">1200+</span>
+            <span class="stat-label">Students Enrolled</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">60+</span>
+            <span class="stat-label">Qualified Faculty</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">95%</span>
+            <span class="stat-label">Board Pass Rate</span>
+        </div>
+    </div>
+</section>
 
 <div class="ticker-bar">
     <div class="ticker-inner">
@@ -98,16 +79,13 @@
                 {% for notice in latest_notices %}
                     <span>{{ notice.title }}</span>
                 {% empty %}
-                    <span>Admission open for 2082/83 academic year — Apply now</span>
-                    <span>Welcome to Siddhartha Secondary School — Excellence in Education</span>
-                    <span>Annual Sports Day — Falgun 20, 2082 &nbsp;·&nbsp; All are welcome</span>
+                    <span>Welcome to Siddhartha Secondary School</span>
                 {% endfor %}
             </div>
         </div>
+        <a class="ticker-more" href="{% url 'notice_list' %}">All notices <i class="bi bi-arrow-right"></i></a>
     </div>
 </div>
-
-
 
 <div class="features-strip">
     <div class="features-grid">
@@ -133,7 +111,7 @@
             </div>
         </div>
         <div class="feature-item reveal reveal-delay-3">
-            <div class="feature-icon"><i class="bi bi-shield-check-fill"></i></div>
+            <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
             <div class="feature-text">
                 <h6>Safe Environment</h6>
                 <p>CCTV-monitored, child-safe campus</p>
@@ -142,210 +120,18 @@
     </div>
 </div>
 
-<section class="ne-section">
-    <div class="ne-layout">
-
-        {# ── LEFT: NOTICES ── #}
-        <div class="card-panel reveal">
-            <div class="card-panel-header">
-                <h3><i class="bi bi-bell-fill"></i> Notices &amp; Announcements</h3>
-                <a href="{% url 'notice_list' %}" class="see-all">
-                    View All <i class="bi bi-arrow-right"></i>
-                </a>
-            </div>
-
-            {% for notice in notices %}
-            <a href="#" class="notice-item">
-                <div class="notice-date-box">
-                    <span class="nd">{{ notice.date_posted|date:"d" }}</span>
-                    <span class="nm">{{ notice.date_posted|date:"M" }}</span>
-                </div>
-                <div class="notice-info">
-                    {# Adjust category field name to match your Notice model #}
-                    <span class="notice-tag
-                        {% if notice.category == 'exam'    %}tag-exam
-                        {% elif notice.category == 'event' %}tag-event
-                        {% elif notice.category == 'holiday' %}tag-holiday
-                        {% elif notice.category == 'result'  %}tag-result
-                        {% endif %}">
-                        {{ notice.category|default:"Notice"|title }}
-                    </span>
-                    <h6>{{ notice.title }}</h6>
-                    <p>{{ notice.content|truncatewords:18 }}</p>
-                </div>
-            </a>
-            {% empty %}
-            {# Fallback placeholders when no notices exist in DB yet #}
-            <a href="#" class="notice-item">
-                <div class="notice-date-box">
-                    <span class="nd">01</span>
-                    <span class="nm">Mar</span>
-                </div>
-                <div class="notice-info">
-                    <span class="notice-tag">Academic</span>
-                    <h6>Admission Open for Academic Year 2082/83</h6>
-                    <p>Applications are now being accepted for Class 9 and Class 11 (Science &amp; Management).</p>
-                </div>
-            </a>
-            <a href="#" class="notice-item">
-                <div class="notice-date-box">
-                    <span class="nd">25</span>
-                    <span class="nm">Feb</span>
-                </div>
-                <div class="notice-info">
-                    <span class="notice-tag tag-exam">Exam</span>
-                    <h6>Second Terminal Examination Schedule Released</h6>
-                    <p>Exams start from Falgun 20 — check your admit cards at the school office.</p>
-                </div>
-            </a>
-            <a href="#" class="notice-item">
-                <div class="notice-date-box">
-                    <span class="nd">18</span>
-                    <span class="nm">Feb</span>
-                </div>
-                <div class="notice-info">
-                    <span class="notice-tag tag-event">Event</span>
-                    <h6>Annual Science Exhibition — Registrations Open</h6>
-                    <p>Students of Class 9–12 may register projects before the deadline of Falgun 15.</p>
-                </div>
-            </a>
-            <a href="#" class="notice-item">
-                <div class="notice-date-box">
-                    <span class="nd">10</span>
-                    <span class="nm">Feb</span>
-                </div>
-                <div class="notice-info">
-                    <span class="notice-tag tag-holiday">Holiday</span>
-                    <h6>School Closed — Falgun 7, 2082 (Public Holiday)</h6>
-                    <p>The school will remain closed on Falgun 7 in observance of the national holiday.</p>
-                </div>
-            </a>
-            {% endfor %}
-        </div>
-
-        {# ── RIGHT SIDEBAR ── #}
-        <div class="ne-sidebar">
-
-            {# UPCOMING EVENTS — data from events app #}
-            <div class="card-panel reveal reveal-delay-1">
-                <div class="card-panel-header">
-                    <h3><i class="bi bi-calendar-event-fill"></i> Upcoming Events</h3>
-                    <a href="{% url 'event_list' %}" class="see-all">
-                        All <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-
-                {% for event in upcoming_events %}
-                <a href="#" class="event-item">
-                    <div class="event-dot"
-                         style="background:{{ event.color|default:'var(--gold)' }};
-                                box-shadow: 0 0 0 3px {{ event.color|default:'rgba(201,168,76,0.2)' }}20;">
-                    </div>
-                    <div class="event-info">
-                        <h6>{{ event.title }}</h6>
-                        <div class="event-meta">
-                            <span>
-                                <i class="bi bi-calendar3"></i>
-                                {{ event.date|date:"M d, Y" }}
-                            </span>
-                            {% if event.location %}
-                            <span>
-                                <i class="bi bi-geo-alt"></i>
-                                {{ event.location }}
-                            </span>
-                            {% endif %}
-                        </div>
-                    </div>
-                </a>
-                {% empty %}
-                {# Fallback events #}
-                <a href="#" class="event-item">
-                    <div class="event-dot"></div>
-                    <div class="event-info">
-                        <h6>Annual Sports Day 2082</h6>
-                        <div class="event-meta">
-                            <span><i class="bi bi-calendar3"></i> Falgun 20, 2082</span>
-                            <span><i class="bi bi-geo-alt"></i> School Ground</span>
-                        </div>
-                    </div>
-                </a>
-                <a href="#" class="event-item">
-                    <div class="event-dot" style="background:#4a90d9;box-shadow:0 0 0 3px rgba(74,144,217,0.2);"></div>
-                    <div class="event-info">
-                        <h6>Parent–Teacher Meeting</h6>
-                        <div class="event-meta">
-                            <span><i class="bi bi-calendar3"></i> Chaitra 1, 2082</span>
-                            <span><i class="bi bi-geo-alt"></i> Main Hall</span>
-                        </div>
-                    </div>
-                </a>
-                <a href="#" class="event-item">
-                    <div class="event-dot" style="background:#5cb85c;box-shadow:0 0 0 3px rgba(92,184,92,0.2);"></div>
-                    <div class="event-info">
-                        <h6>Science Exhibition 2082</h6>
-                        <div class="event-meta">
-                            <span><i class="bi bi-calendar3"></i> Chaitra 5, 2082</span>
-                            <span><i class="bi bi-geo-alt"></i> Science Block</span>
-                        </div>
-                    </div>
-                </a>
-                <a href="#" class="event-item">
-                    <div class="event-dot" style="background:#d97b4a;box-shadow:0 0 0 3px rgba(217,123,74,0.2);"></div>
-                    <div class="event-info">
-                        <h6>Farewell Ceremony — Grade 12</h6>
-                        <div class="event-meta">
-                            <span><i class="bi bi-calendar3"></i> Chaitra 15, 2082</span>
-                            <span><i class="bi bi-geo-alt"></i> Auditorium</span>
-                        </div>
-                    </div>
-                </a>
-                {% endfor %}
-            </div>
-
-            {# QUICK ACCESS #}
-            <div class="card-panel reveal reveal-delay-2">
-                <div class="card-panel-header">
-                    <h3><i class="bi bi-lightning-fill"></i> Quick Access</h3>
-                </div>
-                <div class="qa-grid">
-                    <a href="#" class="qa-item">
-                        <i class="bi bi-person-circle"></i> Student Portal
-                    </a>
-                    <a href="#" class="qa-item">
-                        <i class="bi bi-credit-card-fill"></i> Pay Fees
-                    </a>
-                    <a href="{% url 'faculty_list' %}" class="qa-item">
-                        <i class="bi bi-people-fill"></i> Faculty
-                    </a>
-                    <a href="#" class="qa-item">
-                        <i class="bi bi-file-earmark-text-fill"></i> Results
-                    </a>
-                </div>
-            </div>
-
-        </div>{# end sidebar #}
-
-    </div>
-</section>
-
-
-
 <section class="about-section">
     <div class="about-layout">
 
         <div class="about-images reveal">
-            <div class="about-img-main">
-                 <img src="{% static 'core/images/school-hall.jpg' %}" alt="School Hall"> 
-                
-            </div>
-            <div class="about-img-float">
-                 <img src="{% static 'core/images/students.jpeg' %}" alt="Students"> 
-                
-            </div>
-            <div class="about-badge-float">
-                <span class="num">30+</span>
-                <span class="lbl">Years of Trust</span>
-            </div>
+            <figure class="about-img-main">
+                <img src="{% static 'core/images/students.jpeg' %}" alt="Students reading together in the school library" loading="lazy">
+                <figcaption>Learning together at Siddhartha</figcaption>
+            </figure>
+            <figure class="about-img-float">
+                <img src="{% static 'core/images/school-hall.jpg' %}" alt="School library" loading="lazy">
+                <figcaption>School library</figcaption>
+            </figure>
         </div>
 
         <div class="about-text reveal reveal-delay-1">
@@ -388,10 +174,116 @@
 </section>
 
 
+<section class="ne-section">
+    <div class="ne-heading">
+        <h2 class="section-title">Stay <span>Informed</span></h2>
+    </div>
+    <div class="ne-layout">
+
+        {# ── LEFT: NOTICES ── #}
+        <div class="card-panel reveal">
+            <div class="card-panel-header">
+                <h3><i class="bi bi-bell-fill"></i> Notices &amp; Announcements</h3>
+                <a href="{% url 'notice_list' %}" class="see-all">
+                    View All <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            {% for notice in notices %}
+            <a href="{% url 'notice_list' %}" class="notice-item">
+                <div class="notice-date-box">
+                    <span class="nd">{{ notice.date_posted|date:"d" }}</span>
+                    <span class="nm">{{ notice.date_posted|date:"M" }}</span>
+                </div>
+                <div class="notice-info">
+                    {# Adjust category field name to match your Notice model #}
+                    <span class="notice-tag
+                        {% if notice.category|lower == 'exam'    %}tag-exam
+                        {% elif notice.category|lower == 'event' %}tag-event
+                        {% elif notice.category|lower == 'holiday' %}tag-holiday
+                        {% elif notice.category|lower == 'result'  %}tag-result
+                        {% endif %}">
+                        {{ notice.category|default:"Notice"|title }}
+                    </span>
+                    <h6>{{ notice.title }}</h6>
+                    <p>{{ notice.content|truncatewords:18 }}</p>
+                </div>
+            </a>
+            {% empty %}
+            <div class="panel-empty">
+                <p>No notices have been published yet. Please check back for official school announcements.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        {# ── RIGHT SIDEBAR ── #}
+        <div class="ne-sidebar">
+
+            {# UPCOMING EVENTS — data from events app #}
+            <div class="card-panel reveal reveal-delay-1">
+                <div class="card-panel-header">
+                    <h3><i class="bi bi-calendar-event-fill"></i> Upcoming Events</h3>
+                    <a href="{% url 'event_list' %}" class="see-all">
+                        All <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                {% for event in upcoming_events %}
+                <a href="{% url 'event_list' %}" class="event-item">
+                    <div class="event-dot"></div>
+                    <div class="event-info">
+                        <h6>{{ event.title }}</h6>
+                        <div class="event-meta">
+                            <span>
+                                <i class="bi bi-calendar3"></i>
+                                {{ event.event_date|date:"M d, Y" }}
+                            </span>
+                            {% if event.location %}
+                            <span>
+                                <i class="bi bi-geo-alt"></i>
+                                {{ event.location }}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+                {% empty %}
+                <div class="panel-empty">
+                    <p>No upcoming events are currently listed.</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            {# QUICK ACCESS #}
+            <div class="card-panel reveal reveal-delay-2">
+                <div class="card-panel-header">
+                    <h3><i class="bi bi-lightning-fill"></i> Quick Access</h3>
+                </div>
+                <div class="qa-grid">
+                    <a href="#" class="qa-item">
+                        <i class="bi bi-person-circle"></i> Student Portal
+                    </a>
+                    <a href="#" class="qa-item">
+                        <i class="bi bi-credit-card-fill"></i> Pay Fees
+                    </a>
+                    <a href="{% url 'faculty_list' %}" class="qa-item">
+                        <i class="bi bi-people-fill"></i> Faculty
+                    </a>
+                    <a href="#" class="qa-item">
+                        <i class="bi bi-file-earmark-text-fill"></i> Results
+                    </a>
+                </div>
+            </div>
+
+        </div>{# end sidebar #}
+
+    </div>
+</section>
+
 <section class="quicklinks-section">
     <div class="container-xl">
         <div class="quicklinks-header reveal">
-            <div class="section-label" style="justify-content:center;">Explore</div>
+            <div class="section-label">Explore</div>
             <h2 class="section-title">Discover <span>Siddhartha School</span></h2>
         </div>
 
@@ -411,7 +303,7 @@
                 <div class="ql-title">Photo Gallery</div>
                 <div class="ql-desc">Life on campus in pictures</div>
             </a>
-            <a href="#" class="ql-card reveal reveal-delay-3">
+            <a href="{% url 'admission_form' %}" class="ql-card reveal reveal-delay-3">
                 <div class="ql-icon"><i class="bi bi-mortarboard-fill"></i></div>
                 <div class="ql-title">Admissions</div>
                 <div class="ql-desc">Apply for 2082/83 session</div>
@@ -435,34 +327,25 @@
 
     <div class="gallery-mosaic">
         {% for photo in gallery_photos %}
-        <div class="gallery-item reveal {% if forloop.counter == 1 %}reveal{% else %}reveal-delay-{{ forloop.counter }}{% endif %}">
-            <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:photo.album.title }}">
-            <div class="gallery-overlay">
-                <span>{{ photo.caption|default:photo.album.title }}</span>
-            </div>
-        </div>
+        <button type="button" class="gallery-item reveal" aria-label="View photo: {{ photo.caption|default:photo.album.title }}">
+            <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:photo.album.title }}" loading="lazy">
+            <span class="gallery-overlay">
+                <span>{{ photo.caption|default:photo.album.title }}</span><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+            </span>
+        </button>
         {% empty %}
-        {# Fallback placeholders until real photos are added #}
-        <div class="gallery-item reveal">
-            <div class="gallery-ph">School Building<br><small>Add photo</small></div>
-            <div class="gallery-overlay"><span>School Building</span></div>
-        </div>
-        <div class="gallery-item reveal reveal-delay-1">
-            <div class="gallery-ph">Science Lab<br><small>Add photo</small></div>
-            <div class="gallery-overlay"><span>Science Lab</span></div>
-        </div>
-        <div class="gallery-item reveal reveal-delay-2">
-            <div class="gallery-ph">Sports Day<br><small>Add photo</small></div>
-            <div class="gallery-overlay"><span>Sports Day</span></div>
-        </div>
-        <div class="gallery-item reveal reveal-delay-1">
-            <div class="gallery-ph">Library<br><small>Add photo</small></div>
-            <div class="gallery-overlay"><span>Library</span></div>
-        </div>
-        <div class="gallery-item reveal reveal-delay-3">
-            <div class="gallery-ph">Cultural Event<br><small>Add photo</small></div>
-            <div class="gallery-overlay"><span>Cultural Event</span></div>
-        </div>
+        <button type="button" class="gallery-item" aria-label="View campus photo">
+            <img src="{% static 'core/images/hero-school.jpg' %}" alt="Siddhartha Secondary School campus" loading="lazy">
+            <span class="gallery-overlay">Our campus <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></span>
+        </button>
+        <button type="button" class="gallery-item" aria-label="View students reading">
+            <img src="{% static 'core/images/students.jpeg' %}" alt="Students reading together" loading="lazy">
+            <span class="gallery-overlay">Learning together <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></span>
+        </button>
+        <button type="button" class="gallery-item" aria-label="View school library">
+            <img src="{% static 'core/images/school-hall.jpg' %}" alt="Siddhartha school library" loading="lazy">
+            <span class="gallery-overlay">School library <i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></span>
+        </button>
         {% endfor %}
     </div>
 </section>
@@ -530,7 +413,7 @@
             <p>Admissions are now open for the 2082/83 academic year. Be part of our legacy.</p>
         </div>
         <div class="cta-actions reveal reveal-delay-1">
-            <a href="#" class="btn-gold">
+            <a href="{% url 'admission_form' %}" class="btn-gold">
                 <i class="bi bi-mortarboard-fill"></i>
                 Apply Now
             </a>

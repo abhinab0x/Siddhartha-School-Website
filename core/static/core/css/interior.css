@@ -1,0 +1,146 @@
+/* Interior templates retain their page-specific grids and functionality.
+   These shared refinements replace the earlier mix of decorative visual styles. */
+main > [class$="-page"] {
+    background: var(--school-paper);
+    color: var(--school-ink);
+    min-height: 65vh;
+}
+main > [class$="-page"] :is(h1, h2, h3, h4, h5) {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    letter-spacing: -.012em;
+}
+main > [class$="-page"] h1 { font-size: clamp(2rem, 4vw, 3.05rem); line-height: 1.15; }
+main > [class$="-page"] :is(p, li) { line-height: 1.7; }
+main > [class$="-page"] :is(.intro-hero-text, .dept-heading, .cal-heading, .gallery-heading, .contact-heading, .ach-heading, .hist-heading, .logo-heading, .mv-heading, .motto-heading, .prayer-heading) p {
+    font-size: .97rem;
+    color: var(--school-muted);
+    max-width: 720px;
+}
+main > [class$="-page"] :is(.dept-heading, .cal-heading, .gallery-heading, .contact-heading, .ach-heading, .hist-heading, .logo-heading, .mv-heading, .motto-heading, .prayer-heading) {
+    margin-bottom: 36px; text-align: left; border-bottom: 2px solid #dfc78e; padding-bottom: 24px;
+}
+main > [class$="-page"] :is(.dept-heading, .cal-heading, .gallery-heading, .contact-heading, .ach-heading, .hist-heading, .logo-heading, .mv-heading, .motto-heading, .prayer-heading) p { margin-left: 0; margin-right: 0; }
+main > [class$="-page"] :is(.dept-heading, .cal-heading, .gallery-heading, .contact-heading, .ach-heading, .hist-heading, .logo-heading, .mv-heading, .motto-heading, .prayer-heading, .intro-hero-text) h1,
+main > [class$="-page"] :is(.dept-heading, .cal-heading, .gallery-heading, .contact-heading, .ach-heading, .hist-heading, .logo-heading, .mv-heading, .motto-heading, .prayer-heading, .intro-hero-text) h1 span {
+    color: var(--school-deep);
+    text-shadow: none;
+}
+main > [class$="-page"] :is(.ach-page-label, .hist-page-label, .logo-page-label, .mv-page-label, .motto-page-label, .prayer-page-label, .ih-label, .d-label, .g-label, .cal-heading .c-label, .contact-heading .c-label) {
+    display: inline-block; color: var(--school-accent); font-size: .78rem; font-weight: 700; letter-spacing: .06em; margin-bottom: 12px;
+}
+main > [class$="-page"] :is(.ach-page-label, .hist-page-label, .logo-page-label, .mv-page-label, .motto-page-label, .prayer-page-label, .ih-label, .d-label, .g-label, .cal-heading .c-label, .contact-heading .c-label)::before,
+main > [class$="-page"] :is(.ach-page-label, .hist-page-label, .logo-page-label, .mv-page-label, .motto-page-label, .prayer-page-label, .ih-label, .d-label, .g-label, .cal-heading .c-label, .contact-heading .c-label)::after { display: none; }
+main > [class$="-page"] :is(.intro-breadcrumb, .ach-breadcrumb, .hist-breadcrumb, .logo-breadcrumb, .mv-breadcrumb, .motto-breadcrumb, .prayer-breadcrumb, .ad-breadcrumb, .adm-bc, .fac-bc) {
+    font-size: .84rem; text-transform: none; letter-spacing: 0; color: var(--school-muted); margin-bottom: 26px; flex-wrap: wrap;
+}
+main > [class$="-page"] :is(.intro-breadcrumb, .ach-breadcrumb, .hist-breadcrumb, .logo-breadcrumb, .mv-breadcrumb, .motto-breadcrumb, .prayer-breadcrumb, .ad-breadcrumb, .adm-bc, .fac-bc) a { color: var(--school-blue); }
+
+/* Warm editorial surfaces and subtle depth, with consistent corners and state cues. */
+main > [class$="-page"] :is(.dept-card, .fac-card, .album-card, .n-card, .cal-card, .ach-category-card, .achd-item-card, .ach-stat, .stat-card, .tl-card, .comp-card, .pal-card, .val-card, .pillar-card, .why-card, .practice-item, .fd-item, .fd-about-card, .fd-nav-card, .dd-card, .dd-sidebar-card, .dd-info-card, .contact-info-card, .contact-hours-card, .contact-form-card, .contact-map, .mission-section, .vision-section, .motto-card, .logo-showcase, .morning-card, .evening-card, .prayer-note) {
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--school-line);
+}
+main > [class$="-page"] :is(.dept-card, .fac-card, .album-card, .n-card, .cal-card, .ach-category-card, .achd-item-card, .ach-stat, .stat-card, .tl-card, .comp-card, .pal-card, .val-card, .pillar-card, .why-card, .practice-item):hover {
+    transform: none; box-shadow: 0 9px 26px #102d4916; border-color: #cbb37e;
+}
+main > [class$="-page"] :is(.dept-card, .fac-card, .album-card, .photo-item, .n-card, .cal-card, .fd-item) {
+    animation: none; opacity: 1; transform: none;
+}
+main > [class$="-page"] :is(.dept-card, .fac-card, .album-card, .photo-item, .achd-item-card, .g-img):hover img { transform: none; }
+main > [class$="-page"] :is(.dept-num, .fac-card-num, .pillar-number, .prayer-top-icon) { display: none; }
+main > [class$="-page"] :is(.intro-img-main, .photo-item, .g-img, .intro-img-placeholder, .intro-year-badge, .intro-accred-pill) { border-radius: 4px; box-shadow: none; }
+main > [class$="-page"] :is(.ach-stat, .stat-card)::before { background: var(--school-blue); height: 3px; }
+main > [class$="-page"] :is(.ach-stat-icon, .stat-icon, .why-icon, .val-icon, .mp-dot, .vg-icon, .pillar-icon-wrap, .practice-icon) {
+    color: var(--school-blue);
+    background: var(--school-gold-pale);
+    border-radius: 6px;
+}
+main > [class$="-page"] :is(.pillar-card)::before { background: var(--school-accent); }
+main > [class$="-page"] .tl-item .tl-dot { background: var(--school-blue); box-shadow: 0 0 0 2px var(--school-blue); }
+main > [class$="-page"] .tl-item .tl-year { color: var(--school-accent); }
+main > [class$="-page"] .timeline-section::before { background: #c9d3dc; }
+
+/* Rich academic banners and antique-gold trim. */
+main > [class$="-page"] :is(.fac-hero, .notice-hero) { background: linear-gradient(110deg, var(--school-deep), var(--school-blue)); padding: 49px 0; border-bottom: 3px solid var(--school-gold); }
+main > [class$="-page"] :is(.fac-hero, .notice-hero)::before,
+main > [class$="-page"] :is(.fac-hero, .notice-hero)::after { display: none; }
+main > [class$="-page"] :is(.fac-hero h1 span, .notice-hero h1 span) { color: #fff; -webkit-text-stroke: 0; }
+main > [class$="-page"] :is(.fac-hero h1 em, .fac-hero-label) { color: #ead3a1; font-style: italic; }
+main > [class$="-page"] :is(.fac-hero-sub, .notice-hero-sub, .fac-breadcrumb, .notice-breadcrumb, .fac-breadcrumb a, .notice-breadcrumb a, .fac-stat-pill .sl, .notice-total-pill .nt-lbl, .fac-hero-stat .hs-lbl) { color: #e0e8ef; }
+main > [class$="-page"] :is(.fac-stat-pill, .notice-total-pill, .fac-hero-stat) { background: transparent; border-radius: 3px; backdrop-filter: none; border: 1px solid #ffffff50; }
+main > [class$="-page"] :is(.ach-banner, .achd-banner, .logo-banner, .mv-banner, .motto-banner, .prayer-banner, .intro-affil, .quote-strip, .logo-image-panel, .contact-info-card, .dd-info-card, .fd-nav-card-header, .adm-header, .vision-accent, .achd-hero-fallback) {
+    background: var(--school-deep);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+main > [class$="-page"] :is(.mission-accent, .motto-accent) { background: var(--school-accent); }
+main > [class$="-page"] :is(.ach-banner, .achd-banner, .logo-banner, .mv-banner, .motto-banner, .prayer-banner, .intro-affil, .quote-strip, .logo-image-panel, .contact-info-card, .dd-info-card, .adm-header, .mission-accent, .vision-accent, .motto-accent)::before,
+main > [class$="-page"] :is(.ach-banner, .achd-banner, .logo-banner, .mv-banner, .motto-banner, .prayer-banner, .intro-affil, .quote-strip, .logo-image-panel, .contact-info-card, .dd-info-card, .adm-header, .mission-accent, .vision-accent, .motto-accent)::after { display: none; }
+main > [class$="-page"] :is(.deco-ring, .mission-big-icon, .vision-big-icon, .motto-big-icon) { display: none; }
+main > [class$="-page"] :is(.morning-header, .evening-header) { border-radius: 3px 3px 0 0; }
+main > [class$="-page"] .morning-header { background: #895b2b; }
+main > [class$="-page"] .evening-header { background: var(--school-blue); }
+main > [class$="-page"] :is(.morning-header, .evening-header)::before,
+main > [class$="-page"] :is(.morning-header, .evening-header)::after { display: none; }
+
+/* Functional controls: consistent corners and clear selected/focus states. */
+main > [class$="-page"] :is(.cal-tab, .ptab, .fac-view-btn, .n-read-btn, .fac-profile-btn, .dept-arrow, .album-arrow, .fd-back-btn, .achd-back-btn,
+    .ab-btn-white, .ab-btn-outline, .adb-btn-white, .adb-btn-outline, .mvb-btn-white, .mvb-btn-outline, .mb-btn-white, .mb-btn-outline, .lb-btn-white, .lb-btn-outline, .prayer-banner-btn, .adm-htag, .adm-review-item, .adm-success-back, .btn-back, .btn-next, .btn-submit, .c-submit) {
+    border-radius: 8px;
+    box-shadow: none;
+}
+main > [class$="-page"] :is(.btn-next, .c-submit, .adm-success-back, .cal-tab.active) {
+    background: var(--school-blue); color: white; border-color: var(--school-blue);
+}
+main > [class$="-page"] :is(.btn-next, .c-submit, .adm-success-back):hover { background: var(--school-deep); transform: none; box-shadow: none; }
+main > [class$="-page"] .btn-submit { background: #216844; }
+main > [class$="-page"] .btn-submit:hover { background: #174b31; transform: none; box-shadow: none; }
+main > [class$="-page"] :is(.fac-filter-btn, .ntab, .cal-tab, .ptab) { text-transform: none; letter-spacing: 0; font-size: .88rem; }
+main > [class$="-page"] :is(.fac-filter-btn, .ntab) { color: var(--school-muted); }
+main > [class$="-page"] :is(.fac-filter-btn, .ntab).active { color: var(--school-accent); border-bottom-color: var(--school-accent); }
+main > [class$="-page"] :is(.fac-filter-bar, .notice-tabs-bar) { position: sticky; top: 87px; box-shadow: none; }
+main > [class$="-page"] :is(.fac-filter-count, .ntab-count, .cal-tab-count, .n-tag, .cal-type-tag, .ad-count-pill, .fac-dept-badge, .album-count-badge) { border-radius: 3px; }
+main > [class$="-page"] :is(.adm-label, .c-label):not(.contact-heading .c-label, .cal-heading .c-label) { font-size: .88rem; letter-spacing: 0; text-transform: none; }
+main > [class$="-page"] :is(.c-input, .c-textarea, .adm-page input, .adm-page select, .adm-page textarea) { border-radius: 3px; font-size: 1rem; }
+main > [class$="-page"] :is(.c-input, .c-textarea, .adm-page input, .adm-page select, .adm-page textarea):focus { border-color: var(--school-blue); box-shadow: 0 0 0 2px #173b6125; }
+.adm-page { --blue: var(--school-blue); --blue-mid: var(--school-deep); --blue-lt: #315e81; --blue-pale: #edf2f5; --border: var(--school-line); }
+.adm-page .adm-body { box-shadow: none; border-color: var(--school-line); }
+.adm-page .adm-header { border-radius: 3px 3px 0 0; }
+.adm-page .adm-progress-fill { background: var(--school-blue); }
+.adm-page .adm-nav { border-radius: 0 0 3px 3px; box-shadow: none; }
+.adm-page :is(.adm-hint, .adm-stitle span) { font-size: .8rem; }
+.adm-page .adm-stitle h2 { font-size: 1.3rem; }
+main > [class$="-page"] :is(.dept-empty, .fac-empty, .gallery-empty, .cal-empty, .n-empty, .ach-empty, .achd-empty, .ad-empty, .fd-no-items, .fac-empty) { border-radius: 4px; color: var(--school-muted); }
+main > [class$="-page"] :is(.dept-empty, .fac-empty, .gallery-empty, .cal-empty, .n-empty, .ach-empty, .achd-empty, .ad-empty, .fd-no-items, .fac-empty) p { color: var(--school-muted); font-size: .93rem; }
+
+@media (max-width: 560px) {
+    main > [class$="-page"] :is(.fac-filter-bar, .notice-tabs-bar) { top: 76px; }
+    main > [class$="-page"] :is(.fac-hero, .notice-hero) { padding-block: 28px; }
+    main > [class$="-page"] :is(.dept-heading, .cal-heading, .gallery-heading, .contact-heading, .ach-heading, .hist-heading, .logo-heading, .mv-heading, .motto-heading, .prayer-heading) { margin-bottom: 26px; padding-bottom: 18px; }
+    main > [class$="-page"] :is(.ach-breadcrumb, .hist-breadcrumb, .logo-breadcrumb, .mv-breadcrumb, .motto-breadcrumb, .prayer-breadcrumb, .ad-breadcrumb, .adm-bc) { margin-bottom: 20px; font-size: .78rem; }
+    main > [class$="-page"] :is(.fac-card-body, .n-content, .cal-content, .contact-form-card, .adm-panel) { min-width: 0; overflow-wrap: anywhere; }
+    main > [class$="-page"] .fac-grid.list-view .fac-card-body { flex-wrap: wrap; gap: 12px; }
+}
+
+/* Real campus photograph and compact accreditation strip on the introduction page. */
+main .intro-hero-img { display: grid; grid-template-columns: 1fr 1fr; }
+main .intro-img-main { grid-column: 1 / -1; border-radius: 3px 3px 0 0; object-position: center; height: auto; aspect-ratio: 4 / 3; }
+main .intro-hero-img :is(.intro-year-badge, .intro-accred-pill) { position: static; margin: 0; border-radius: 0; display: flex; align-items: center; justify-content: center; padding: 12px 10px; gap: 9px; text-align: left; }
+main .intro-year-badge { background: var(--school-blue); }
+main .intro-year-badge .yl { color: #e0e8ef; }
+main .intro-accred-pill { background: white; }
+main .fac-photo-wrap img { object-position: center top; }
+main .fac-dots { display: none; }
+main .contact-grid > *, main .contact-left > *, main .cic-row > div:last-child { min-width: 0; }
+main .cic-text-value { overflow-wrap: anywhere; }
+main .cic-sub, main .cic-text-label { color: #d3e0e9; }
+@media (max-width: 820px) {
+    main .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+    main .contact-wrap { padding-inline: 18px; }
+    main :is(.ab-actions, .adb-actions, .mvb-actions, .mb-actions, .lb-actions) { flex-shrink: 1; min-width: 0; width: 100%; gap: 8px; }
+    main :is(.ab-btn-white, .ab-btn-outline, .adb-btn-white, .adb-btn-outline, .mvb-btn-white, .mvb-btn-outline, .mb-btn-white, .mb-btn-outline, .lb-btn-white, .lb-btn-outline) { white-space: normal; padding: 10px 13px; }
+}

@@ -16,7 +16,7 @@
     display: flex; align-items: center; gap: 8px;
     font-size: 0.68rem; text-transform: uppercase;
     letter-spacing: 2px; color: #8a96a3;
-    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-family: var(--body-font); font-weight: 600;
     margin-bottom: 44px;
 }
 .intro-breadcrumb a { color: #5a7a9a; text-decoration: none; transition: color 0.2s; }
@@ -38,7 +38,7 @@
     display: inline-flex; align-items: center; gap: 8px;
     font-size: 0.68rem; text-transform: uppercase;
     letter-spacing: 3px; color: #5a7a9a;
-    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-family: var(--body-font); font-weight: 700;
     margin-bottom: 14px;
 }
 .ih-label::before {
@@ -46,7 +46,7 @@
 }
 
 .intro-hero-text h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: clamp(2rem, 4.5vw, 3rem);
     font-weight: 900; color: #0a1628;
     line-height: 1.1; margin: 0 0 20px; letter-spacing: -0.4px;
@@ -54,7 +54,7 @@
 .intro-hero-text h1 span { color: #3b6ea5; }
 
 .intro-hero-text p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.95rem; color: #5a6a7e;
     line-height: 1.85; margin: 0 0 16px;
 }
@@ -87,7 +87,7 @@
     color: rgba(255,255,255,0.2);
 }
 .intro-img-placeholder i { font-size: 4rem; }
-.intro-img-placeholder span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; font-family: 'DM Sans', sans-serif; }
+.intro-img-placeholder span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; font-family: var(--body-font); }
 
 /* year badge */
 .intro-year-badge {
@@ -97,8 +97,8 @@
     box-shadow: 0 8px 30px rgba(10,22,40,0.2);
     text-align: center;
 }
-.intro-year-badge .yn { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; line-height: 1; display: block; }
-.intro-year-badge .yl { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.45); display: block; margin-top: 4px; font-family: 'DM Sans', sans-serif; }
+.intro-year-badge .yn { font-family: var(--heading-font); font-size: 2rem; font-weight: 700; line-height: 1; display: block; }
+.intro-year-badge .yl { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.45); display: block; margin-top: 4px; font-family: var(--body-font); }
 
 /* floating accreditation pill */
 .intro-accred-pill {
@@ -110,7 +110,7 @@
     border: 1px solid #e4eaf2;
 }
 .intro-accred-pill i { color: #3b6ea5; font-size: 1.1rem; }
-.intro-accred-pill .ap-text { font-family: 'DM Sans', sans-serif; }
+.intro-accred-pill .ap-text { font-family: var(--body-font); }
 .intro-accred-pill .ap-text span { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 1px; color: #8a96a3; font-weight: 600; display: block; }
 .intro-accred-pill .ap-text strong { font-size: 0.78rem; color: #0a1628; }
 
@@ -138,13 +138,13 @@
 }
 
 .intro-stat-num {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 2.4rem; font-weight: 700;
     color: #0a1628; line-height: 1; display: block; margin-bottom: 6px;
 }
 
 .intro-stat-lbl {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.72rem; text-transform: uppercase;
     letter-spacing: 1.5px; color: #8a96a3; font-weight: 600;
 }
@@ -155,12 +155,12 @@
 .section-eyebrow {
     font-size: 0.68rem; text-transform: uppercase;
     letter-spacing: 3px; color: #5a7a9a;
-    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-family: var(--body-font); font-weight: 700;
     margin-bottom: 10px; display: block;
 }
 
 .section-h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: clamp(1.6rem, 3.5vw, 2.2rem);
     font-weight: 900; color: #0a1628;
     margin: 0 0 12px; letter-spacing: -0.3px;
@@ -168,7 +168,7 @@
 .section-h2 span { color: #3b6ea5; }
 
 .section-sub {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.88rem; color: #7a8a9e;
     line-height: 1.7; margin: 0 0 44px;
     max-width: 520px;
@@ -202,13 +202,13 @@
 }
 
 .why-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1rem; font-weight: 700;
     color: #0a1628; margin: 0 0 8px;
 }
 
 .why-desc {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.8rem; color: #7a8a9e;
     line-height: 1.65; margin: 0;
 }
@@ -233,12 +233,12 @@
 }
 
 .affil-text h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.4rem; font-weight: 700; color: #fff; margin: 0 0 8px;
 }
 
 .affil-text p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.85rem; color: rgba(255,255,255,0.5);
     margin: 0; line-height: 1.6;
 }
@@ -252,7 +252,7 @@
     background: rgba(255,255,255,0.07);
     border: 1px solid rgba(255,255,255,0.12);
     border-radius: 12px; padding: 12px 18px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
 }
 .affil-badge i { color: rgba(255,255,255,0.5); font-size: 1rem; }
 .affil-badge span { font-size: 0.78rem; color: #fff; font-weight: 600; }
@@ -329,11 +329,7 @@
 
         {# IMAGE SIDE #}
         <div class="intro-hero-img">
-            {# Replace div below with: <img class="intro-img-main" src="{% static 'images/school-building.jpg' %}" alt="Siddhartha Secondary School"> #}
-            <div class="intro-img-placeholder">
-                <i class="bi bi-building"></i>
-                <span>School Building Photo</span>
-            </div>
+            <img class="intro-img-main" src="{% static 'core/images/hero-school.jpg' %}" alt="Siddhartha Secondary School campus" width="2048" height="1160">
 
             {# Year founded badge #}
             <div class="intro-year-badge">

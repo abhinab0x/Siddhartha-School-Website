@@ -6,491 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siddhartha Secondary School | Excellence in Education</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-
-    <style>
-        :root {
-            --navy:    #0a1628;
-            --navy-2:  #0f1f42;
-            --navy-3:  #162548;
-            --gold:    #c9a84c;
-            --gold-lt: #e8c96e;
-            --cream:   #faf7f0;
-            --text:    #1e2a3a;
-            --muted:   #6b7a8d;
-            --white:   #ffffff;
-            --border:  rgba(201,168,76,0.2);
-            --shadow:  0 8px 40px rgba(10,22,40,0.14);
-        }
-
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--cream);
-            color: var(--text);
-            overflow-x: hidden;
-        }
-
-        /* ══════════════════════════════════════════
-           TOP BAR
-        ══════════════════════════════════════════ */
-        .top-bar {
-            background: var(--navy);
-            color: rgba(255,255,255,0.55);
-            font-size: 0.75rem;
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .top-bar a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
-        .top-bar a:hover { color: var(--gold-lt); }
-
-        .top-bar .tb-inner {
-            max-width: 1300px; margin: 0 auto; padding: 0 28px;
-            display: flex; justify-content: space-between;
-            align-items: center; gap: 16px; flex-wrap: wrap;
-        }
-
-        .top-bar .tb-left  { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
-        .top-bar .tb-right { display: flex; gap: 10px; align-items: center; }
-
-        .tb-item { display: flex; align-items: center; gap: 6px; }
-        .tb-item i { color: var(--gold); font-size: 0.8rem; }
-
-        .tb-divider { width: 1px; height: 12px; background: rgba(255,255,255,0.1); }
-
-        .tb-social a {
-            width: 26px; height: 26px;
-            border-radius: 4px;
-            display: inline-flex; align-items: center; justify-content: center;
-            color: rgba(255,255,255,0.45);
-            font-size: 0.78rem;
-            transition: all 0.2s;
-        }
-        .tb-social a:hover { background: rgba(201,168,76,0.15); color: var(--gold-lt); }
-
-        /* ══════════════════════════════════════════
-           NAVBAR
-        ══════════════════════════════════════════ */
-        .navbar-wrapper {
-            background: var(--navy-2);
-            position: sticky; top: 0; z-index: 1000;
-            transition: box-shadow 0.3s, background 0.3s;
-        }
-
-        /* subtle gradient line at the bottom instead of solid gold */
-        .navbar-wrapper::after {
-            content: '';
-            position: absolute; bottom: 0; left: 0; right: 0;
-            height: 2px;
-            background: linear-gradient(to right,
-                transparent 0%,
-                var(--gold) 20%,
-                var(--gold-lt) 50%,
-                var(--gold) 80%,
-                transparent 100%
-            );
-            opacity: 0.6;
-        }
-
-        .navbar-inner {
-            max-width: 1300px; margin: 0 auto; padding: 0 28px;
-            display: flex; align-items: center;
-            justify-content: space-between; height: 68px;
-        }
-
-        /* ── BRAND ── */
-        .brand {
-            display: flex; align-items: center; gap: 13px;
-            text-decoration: none; flex-shrink: 0;
-        }
-
-        .brand-logo {
-            width: 46px; height: 46px;
-            background: linear-gradient(135deg, var(--gold), var(--gold-lt));
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 2px 12px rgba(201,168,76,0.3);
-            flex-shrink: 0;
-            overflow: hidden; /* Keeps the image inside the rounded border shape */
-            padding: 4px;     /* Gives a premium breathing cushion around the emblem */
-        }
-
-        .brand-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain; /* Prevents logo compression or distortion */
-            display: block;
-        }
-
-        .brand-text { line-height: 1.2; }
-
-        .brand-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.05rem; font-weight: 700;
-            color: var(--white); letter-spacing: 0.2px; display: block;
-        }
-
-        .brand-tagline {
-            font-size: 0.58rem; color: rgba(201,168,76,0.7);
-            text-transform: uppercase; letter-spacing: 2.5px;
-            font-weight: 500; display: block;
-        }
-
-        /* ── NAV LINKS ── */
-        .nav-links {
-            display: flex; align-items: center;
-            list-style: none; gap: 0; margin: 0;
-        }
-
-        .nav-item {
-            position: relative;
-            /* invisible bridge so hover doesn't break when moving to dropdown */
-        }
-
-        .nav-item::after {
-            content: '';
-            position: absolute;
-            bottom: -8px; left: 0; right: 0;
-            height: 8px; /* bridge */
-        }
-
-        .nav-link {
-            display: flex; align-items: center; gap: 4px;
-            color: rgba(255,255,255,0.78);
-            text-decoration: none;
-            font-size: 0.78rem; font-weight: 500;
-            text-transform: uppercase; letter-spacing: 0.9px;
-            padding: 8px 13px;
-            border-radius: 6px;
-            transition: all 0.2s;
-            cursor: pointer; white-space: nowrap;
-            position: relative;
-        }
-
-        /* Active underline animation */
-        .nav-link::after {
-            content: '';
-            position: absolute; bottom: 2px; left: 13px; right: 13px;
-            height: 1.5px;
-            background: var(--gold);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.25s ease;
-        }
-
-        .nav-item:hover > .nav-link { color: var(--white); }
-        .nav-item:hover > .nav-link::after { transform: scaleX(1); }
-
-        .nav-link .arrow {
-            font-size: 0.55rem; opacity: 0.6;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        .nav-item:hover .arrow { transform: rotate(180deg); opacity: 1; }
-
-        /* ── CTA NAV BUTTON ── */
-        .nav-cta {
-            display: inline-flex; align-items: center; gap: 7px;
-            background: var(--gold);
-            color: var(--navy) !important;
-            font-size: 0.72rem !important; font-weight: 700 !important;
-            padding: 7px 16px !important;
-            border-radius: 6px !important;
-            text-transform: uppercase; letter-spacing: 0.8px;
-            transition: all 0.2s !important;
-            margin-left: 6px;
-        }
-        .nav-cta::after { display: none !important; }
-        .nav-cta:hover { background: var(--gold-lt) !important; color: var(--navy) !important; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(201,168,76,0.35); }
-
-        /* ── DROPDOWN ── */
-        .dropdown-menu {
-            position: absolute;
-            top: calc(100% + 15px);
-            left: 0;
-            background: var(--white);
-            border: 1px solid rgba(0,0,0,0.08);
-            border-top: 2px solid var(--gold);
-            border-radius: 0 0 12px 12px;
-            box-shadow: 0 16px 48px rgba(10,22,40,0.16);
-            min-width: 210px;
-            padding: 8px;
-            opacity: 0; visibility: hidden;
-            transform: translateY(-6px);
-            transition: all 0.22s cubic-bezier(0.16,1,0.3,1);
-            pointer-events: none;
-        }
-
-        /* invisible top pad to keep hover alive */
-        .dropdown-menu::before {
-            content: '';
-            position: absolute;
-            top: -10px; left: 0; right: 0;
-            height: 10px;
-        }
-
-        .nav-item:hover .dropdown-menu {
-            opacity: 1; visibility: visible;
-            transform: translateY(0);
-            pointer-events: all;
-        }
-
-        .dropdown-menu a {
-            display: flex; align-items: center; gap: 8px;
-            color: var(--text); text-decoration: none;
-            font-size: 0.82rem; font-weight: 400;
-            padding: 8px 12px; border-radius: 6px;
-            transition: all 0.15s;
-        }
-
-        .dropdown-menu a::before {
-            content: '';
-            width: 3px; height: 3px; border-radius: 50%;
-            background: var(--gold); flex-shrink: 0;
-            opacity: 0; transition: opacity 0.15s;
-        }
-
-        .dropdown-menu a:hover {
-            background: var(--cream);
-            color: var(--navy);
-            padding-left: 16px;
-        }
-        .dropdown-menu a:hover::before { opacity: 1; }
-
-        .dropdown-menu .menu-divider {
-            height: 1px; background: rgba(0,0,0,0.06);
-            margin: 6px 0;
-        }
-
-        .dropdown-menu .menu-section-title {
-            font-size: 0.6rem; text-transform: uppercase;
-            letter-spacing: 2px; color: var(--gold);
-            font-weight: 700; padding: 8px 12px 4px;
-            display: block;
-        }
-
-        /* ── MEGA MENU ── */
-        .mega-dropdown { position: static !important; }
-
-        .mega-menu {
-            position: absolute;
-            left: 50%; top: calc(100% + 0px);
-            transform: translateX(-50%) translateY(-6px);
-            width: min(860px, 95vw);
-            padding: 28px 32px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            border-radius: 0 0 14px 14px;
-        }
-
-        .nav-item:hover .mega-menu {
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .mega-col .col-title {
-            font-size: 0.6rem; text-transform: uppercase;
-            letter-spacing: 2px; color: var(--gold);
-            font-weight: 700; margin-bottom: 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(201,168,76,0.2);
-            display: block;
-        }
-
-        /* ── HAMBURGER ── */
-        .hamburger {
-            display: none; flex-direction: column; gap: 5px;
-            cursor: pointer; padding: 6px;
-            background: none; border: none;
-        }
-
-        .hamburger span {
-            display: block; width: 22px; height: 1.5px;
-            background: rgba(255,255,255,0.8); border-radius: 2px;
-            transition: all 0.3s;
-        }
-
-        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translateY(7px); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translateY(-7px); }
-
-        /* ── MOBILE NAV ── */
-        .mobile-nav {
-            display: none; background: var(--navy);
-            padding: 0 24px; border-top: 1px solid rgba(255,255,255,0.06);
-            max-height: 0; overflow: hidden;
-            transition: max-height 0.4s ease;
-        }
-
-        .mobile-nav.open { max-height: 640px; overflow-y: auto; padding-bottom: 20px; }
-
-        .mobile-nav a {
-            display: block; color: rgba(255,255,255,0.72);
-            text-decoration: none;
-            padding: 11px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            font-size: 0.88rem; font-weight: 400;
-            transition: color 0.2s;
-        }
-
-        .mobile-nav a:hover { color: var(--gold-lt); }
-
-        .mobile-section-title {
-            font-size: 0.62rem; text-transform: uppercase;
-            letter-spacing: 2px; color: var(--gold);
-            font-weight: 700; margin-top: 18px; margin-bottom: 2px;
-            display: block;
-        }
-
-        .mobile-nav .mobile-cta {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: var(--gold); color: var(--navy) !important;
-            font-weight: 700; padding: 10px 20px;
-            border-radius: 6px; margin-top: 16px;
-            border-bottom: none !important;
-        }
-
-        /* ══════════════════════════════════════════
-           MAIN + FOOTER (unchanged from original)
-        ══════════════════════════════════════════ */
-        main { min-height: 60vh; }
-
-        footer {
-            background: var(--navy);
-            color: rgba(255,255,255,0.65);
-            margin-top: 80px;
-        }
-
-        .footer-top {
-            padding: 70px 0 50px;
-            border-bottom: 1px solid rgba(255,255,255,0.07);
-        }
-
-        .footer-grid {
-            max-width: 1300px; margin: 0 auto; padding: 0 24px;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1.2fr;
-            gap: 48px;
-        }
-
-        .footer-brand .brand-name { font-size: 1.3rem; margin-bottom: 4px; }
-        .footer-brand .brand-tagline { display: block; margin-bottom: 16px; }
-        .footer-brand p { font-size: 0.85rem; line-height: 1.8; margin-bottom: 20px; }
-
-        .footer-socials { display: flex; gap: 10px; }
-
-        .social-btn {
-            width: 36px; height: 36px; border-radius: 8px;
-            border: 1px solid rgba(201,168,76,0.25);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--gold); font-size: 0.85rem;
-            text-decoration: none; transition: all 0.2s;
-        }
-        .social-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-
-        .footer-col h5 {
-            color: var(--white); font-family: 'Playfair Display', serif;
-            font-size: 1rem; margin-bottom: 20px;
-            padding-bottom: 10px; border-bottom: 1px solid var(--border);
-        }
-
-        .footer-col ul { list-style: none; }
-        .footer-col ul li { margin-bottom: 10px; }
-
-        .footer-col ul li a {
-            color: rgba(255,255,255,0.55); text-decoration: none;
-            font-size: 0.84rem; transition: all 0.2s;
-            display: flex; align-items: center; gap: 8px;
-        }
-
-        .footer-col ul li a::before {
-            content: ''; width: 4px; height: 4px; border-radius: 50%;
-            background: var(--gold); flex-shrink: 0;
-            opacity: 0; transition: opacity 0.2s;
-        }
-
-        .footer-col ul li a:hover { color: var(--gold-lt); padding-left: 6px; }
-        .footer-col ul li a:hover::before { opacity: 1; }
-
-        .contact-item {
-            display: flex; align-items: flex-start; gap: 12px;
-            margin-bottom: 14px; font-size: 0.84rem;
-        }
-        .contact-item i { color: var(--gold); font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
-
-        .footer-bottom { padding: 20px 0; }
-        .footer-bottom .container {
-            max-width: 1300px; margin: 0 auto; padding: 0 24px;
-            display: flex; justify-content: space-between;
-            align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.78rem;
-        }
-        .footer-bottom a { color: var(--gold); text-decoration: none; }
-
-        /* ── UTILITIES ── */
-        .container-xl { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
-
-        .section-label {
-            display: inline-flex; align-items: center; gap: 8px;
-            font-size: 0.7rem; text-transform: uppercase;
-            letter-spacing: 3px; color: var(--gold); font-weight: 700; margin-bottom: 12px;
-        }
-        .section-label::before, .section-label::after {
-            content: ''; display: block; width: 24px; height: 1px; background: var(--gold);
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.8rem, 4vw, 2.8rem);
-            font-weight: 700; color: var(--navy); line-height: 1.2;
-        }
-        .section-title span { color: var(--gold); }
-
-        .btn-gold {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: linear-gradient(135deg, var(--gold), var(--gold-lt));
-            color: var(--navy); font-weight: 700; font-size: 0.85rem;
-            text-transform: uppercase; letter-spacing: 1px;
-            padding: 13px 28px; border-radius: 50px;
-            text-decoration: none; border: none; cursor: pointer;
-            transition: all 0.3s; box-shadow: 0 4px 20px rgba(201,168,76,0.3);
-        }
-        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.45); color: var(--navy); }
-
-        .btn-outline {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: transparent; color: var(--navy); font-weight: 600;
-            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;
-            padding: 12px 28px; border-radius: 50px;
-            text-decoration: none; border: 2px solid var(--navy); cursor: pointer; transition: all 0.3s;
-        }
-        .btn-outline:hover { background: var(--navy); color: var(--white); }
-
-        /* ── REVEAL ANIMATIONS ── */
-        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-        .reveal-delay-4 { transition-delay: 0.4s; }
-
-        /* ── RESPONSIVE ── */
-        @media (max-width: 1024px) {
-            .nav-links { display: none; }
-            .hamburger { display: flex; }
-            .mobile-nav { display: block; }
-            .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-        }
-        @media (max-width: 640px) {
-            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-            .top-bar .tb-social { display: none; }
-            .top-bar .tb-left { gap: 12px; }
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'core/vendor/dm-sans/fonts.css' %}">
+    <link rel="stylesheet" href="{% static 'core/vendor/playfair-display/fonts.css' %}">
+    <link rel="stylesheet" href="{% static 'core/vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'core/css/school.css' %}">
 
     {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'core/css/interior.css' %}">
 </head>
 <body>
 
@@ -617,7 +140,7 @@
         </ul>
 
         <!-- Hamburger -->
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-controls="mobileNav" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
     </div>
@@ -627,10 +150,12 @@
         <a href="/">Home</a>
         <span class="mobile-section-title">About Us</span>
         <a href="{% url 'about_introduction' %}" style="padding-left:12px;">Introduction</a>
-        <a href="#" style="padding-left:12px;">Facility</a>
+        <a href="{% url 'facility_list' %}" style="padding-left:12px;">Facility</a>
         <a href="#" style="padding-left:12px;">Leadership Team</a>
         <a href="{% url 'mission' %}" style="padding-left:12px;">Vision &amp; Mission</a>
         <a href="{% url 'prayer' %}" style="padding-left:12px;">School Anthem</a>
+        <a href="{% url 'motto' %}" style="padding-left:12px;">School Motto</a>
+        <a href="{% url 'logo' %}" style="padding-left:12px;">School Logo</a>
         <a href="{% url 'history' %}" style="padding-left:12px;">History &amp; Legacy</a>
         <a href="{% url 'achievement_list' %}" style="padding-left:12px;">Achievements</a>
         <span class="mobile-section-title">Academics</span>
@@ -658,8 +183,8 @@
         <div class="footer-grid">
 
             <div class="footer-brand">
-                <span class="brand-name" style="font-family:'Playfair Display',serif;color:#fff;font-size:1.2rem;display:block;margin-bottom:4px;">Siddhartha Secondary School</span>
-                <span class="brand-tagline" style="font-size:0.62rem;color:var(--gold);text-transform:uppercase;letter-spacing:2px;display:block;margin-bottom:16px;opacity:0.8;">Excellence · Integrity · Service</span>
+                <span class="brand-name">Siddhartha Secondary School</span>
+                <span class="brand-tagline">Excellence · Integrity · Service</span>
                 <p>Nurturing young minds and shaping future leaders through quality education, strong values, and dedicated mentorship since our founding.</p>
                 <div class="footer-socials">
                     <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
@@ -725,53 +250,30 @@
 </footer>
 
 <script>
-    /* ── Hamburger ── */
     const hamburger = document.getElementById('hamburger');
     const mobileNav = document.getElementById('mobileNav');
-
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('open');
-        mobileNav.classList.toggle('open');
-    });
-
-    /* Close mobile nav on link tap */
-    mobileNav.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-            hamburger.classList.remove('open');
-            mobileNav.classList.remove('open');
-        });
-    });
-
-    /* ── Scroll reveal ── */
-    const reveals = document.querySelectorAll('.reveal');
-    const revealObs = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                revealObs.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-    reveals.forEach(el => revealObs.observe(el));
-
-    /* ── Sticky navbar shadow on scroll ── */
-    const nav = document.getElementById('mainNav');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 30) {
-            nav.style.boxShadow = '0 4px 40px rgba(0,0,0,0.35)';
-            nav.style.background = '#0b1a36';
-        } else {
-            nav.style.boxShadow = 'none';
-            nav.style.background = '';
+    function setMenu(open) {
+        hamburger.classList.toggle('open', open);
+        mobileNav.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+    }
+    hamburger.addEventListener('click', () => setMenu(!mobileNav.classList.contains('open')));
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+            setMenu(false);
+            hamburger.focus();
         }
     });
-
-    /* ── Active nav link highlight ── */
-    const currentPath = window.location.pathname;
-    document.querySelectorAll('.nav-links .nav-link').forEach(link => {
-        if (link.getAttribute('href') === currentPath) {
-            link.style.color = 'var(--white)';
-            link.style.background = 'rgba(201,168,76,0.1)';
+    const nav = document.getElementById('mainNav');
+    function updateNav() {
+        nav.classList.toggle('scrolled', window.scrollY > 30);
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+    document.querySelectorAll('.nav-links .nav-link, .mobile-nav a').forEach(link => {
+        if (link.getAttribute('href') === window.location.pathname) {
+            link.setAttribute('aria-current', 'page');
         }
     });
 </script>

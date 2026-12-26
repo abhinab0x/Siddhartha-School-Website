@@ -47,7 +47,7 @@
     font-size: 0.65rem; text-transform: uppercase;
     letter-spacing: 4px; color: var(--gold);
     font-weight: 700; margin-bottom: 16px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
 }
 .fac-hero-label::before {
     content: ''; display: block;
@@ -55,7 +55,7 @@
 }
 
 .fac-hero h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: clamp(2.4rem, 5vw, 4rem);
     font-weight: 900; color: var(--white);
     line-height: 1.0; letter-spacing: -1.5px;
@@ -75,14 +75,14 @@
     background: rgba(201,168,76,0.06);
 }
 .fac-hero-stat .hs-num {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 2.2rem; font-weight: 900;
     color: var(--gold-lt); line-height: 1; display: block;
 }
 .fac-hero-stat .hs-lbl {
     font-size: 0.6rem; text-transform: uppercase;
     letter-spacing: 2px; color: rgba(255,255,255,0.45);
-    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-family: var(--body-font); font-weight: 500;
 }
 
 /* Breadcrumb */
@@ -91,7 +91,7 @@
     display: flex; align-items: center; gap: 8px;
     font-size: 0.68rem; text-transform: uppercase;
     letter-spacing: 2px; color: #9a9080; font-weight: 600;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     border-bottom: 1px solid rgba(0,0,0,0.06);
 }
 .fac-bc a { color: var(--gold); text-decoration: none; transition: color 0.2s; }
@@ -111,20 +111,20 @@
 .fac-intro-text .sec-label {
     font-size: 0.65rem; text-transform: uppercase;
     letter-spacing: 3px; color: var(--gold); font-weight: 700;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     display: flex; align-items: center; gap: 10px;
     margin-bottom: 10px;
 }
 .fac-intro-text .sec-label::before { content: ''; width: 28px; height: 1.5px; background: var(--gold); display: block; }
 .fac-intro-text h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.9rem; font-weight: 700; color: var(--navy);
     margin: 0; line-height: 1.1;
 }
 .fac-intro-desc {
     max-width: 380px;
     font-size: 0.85rem; color: var(--muted);
-    line-height: 1.75; font-family: 'DM Sans', sans-serif;
+    line-height: 1.75; font-family: var(--body-font);
 }
 
 /* Category Cards */
@@ -176,7 +176,7 @@
 .fac-card-num {
     position: absolute;
     top: 12px; right: 16px;
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 5rem; font-weight: 900;
     color: rgba(255,255,255,0.12);
     line-height: 1;
@@ -200,14 +200,14 @@
 .fac-card-body { padding: 24px 26px 28px; }
 
 .fac-card-body h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.2rem; font-weight: 700;
     color: var(--navy); margin: 0 0 10px;
     line-height: 1.2;
 }
 
 .fac-card-body p {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.8rem; color: var(--muted);
     line-height: 1.7; margin: 0 0 18px;
 }
@@ -220,7 +220,7 @@
 }
 
 .fac-card-items-count {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.7rem; font-weight: 600;
     color: var(--muted); text-transform: uppercase;
     letter-spacing: 1px;
@@ -246,8 +246,8 @@
     background: var(--white); border: 1px dashed rgba(0,0,0,0.1);
 }
 .fac-empty i { font-size: 3rem; color: #c8b888; display: block; margin-bottom: 16px; }
-.fac-empty h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 8px; }
-.fac-empty p  { font-size: 0.85rem; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+.fac-empty h3 { font-family: var(--heading-font); font-size: 1.4rem; color: var(--navy); margin-bottom: 8px; }
+.fac-empty p  { font-size: 0.85rem; color: var(--muted); font-family: var(--body-font); }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
@@ -318,7 +318,7 @@
                     {% if cat.cover_image %}
                         <img src="{{ cat.cover_image.url }}" alt="{{ cat.title }}">
                     {% else %}
-                        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#c8c2b4;color:#888;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;font-family:'DM Sans',sans-serif;">
+                        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#c8c2b4;color:#888;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;font-family:var(--body-font);">
                             No Image
                         </div>
                     {% endif %}

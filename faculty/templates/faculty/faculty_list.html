@@ -3,7 +3,6 @@
 
 {% block extra_css %}
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 /* =============================================
    FACULTY PAGE
@@ -63,7 +62,7 @@
     letter-spacing: 2.5px;
     color: rgba(255,255,255,0.38);
     margin-bottom: 16px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
 }
 
 .fac-breadcrumb a { color: rgba(255,255,255,0.38); text-decoration: none; transition: color 0.2s; }
@@ -71,7 +70,7 @@
 .fac-breadcrumb .sep { font-size: 0.55rem; }
 
 .fac-hero h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: clamp(2rem, 4.5vw, 3rem);
     font-weight: 900;
     color: #fff;
@@ -88,7 +87,7 @@
 .fac-hero-sub {
     font-size: 0.9rem;
     color: rgba(255,255,255,0.45);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-weight: 400;
     max-width: 420px;
     line-height: 1.6;
@@ -113,7 +112,7 @@
 }
 
 .fac-stat-pill .sn {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.9rem;
     font-weight: 700;
     color: #fff;
@@ -128,7 +127,7 @@
     color: rgba(255,255,255,0.38);
     display: block;
     margin-top: 4px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
 }
 
 /* ── FILTER BAR ──────────────────────── */
@@ -161,7 +160,7 @@
     padding: 13px 18px;
     border: none;
     background: none;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.78rem;
     font-weight: 600;
     color: #8a96a3;
@@ -215,7 +214,7 @@
 }
 
 .fac-count-text {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.82rem;
     color: #8a96a3;
 }
@@ -319,7 +318,7 @@
     align-items: center;
     justify-content: center;
     background: linear-gradient(135deg, #122040, #1e3a6e);
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 3rem;
     font-weight: 700;
     color: rgba(255,255,255,0.5);
@@ -333,7 +332,7 @@
     left: 14px;
     background: rgba(10,22,40,0.75);
     color: #fff;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.62rem;
     text-transform: uppercase;
     letter-spacing: 1.2px;
@@ -366,7 +365,7 @@
     border: 1px solid rgba(255,255,255,0.25);
     background: rgba(255,255,255,0.12);
     color: #fff;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.72rem;
     font-weight: 600;
     text-align: center;
@@ -405,7 +404,7 @@
 }
 
 .fac-name {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.05rem;
     font-weight: 700;
     color: #0a1628;
@@ -414,7 +413,7 @@
 }
 
 .fac-designation {
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.8rem;
     color: #5a7a9a;
     font-weight: 500;
@@ -438,7 +437,7 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.77rem;
     color: #7a8a9a;
 }
@@ -476,7 +475,7 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--body-font);
     font-size: 0.77rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -517,7 +516,7 @@
 }
 
 .fac-empty h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--heading-font);
     font-size: 1.4rem;
     color: #0a1628;
     margin-bottom: 8px;
